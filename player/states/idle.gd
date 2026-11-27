@@ -1,10 +1,21 @@
 extends State
 
+var interact_pressed = false
+
 func physics_process(_delta):
 	if Input.get_vector("walk_left", "walk_right", "walk_forward", "walk_backward"):
 		transition("walking")
 		return
-	
+
+	if Input.is_action_just_pressed("interact"):
+		interact_pressed = true
+	if Input.is_action_just_released("interact") and interact_pressed:
+		interact_pressed = false
+		if host.current_collider_id == "FishArea":
+			transition("fishing")
+		if host.current_collider_id == "ConsoleArea":
+			transition("steering")
+
 	if Input.is_action_pressed("jump"):
 		host.velocity.y = host.jump_up_velocity
 

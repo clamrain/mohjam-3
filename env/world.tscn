@@ -4,32 +4,19 @@
 [ext_resource type="PackedScene" uid="uid://d3eosn8fsn87l" path="res://player/player.tscn" id="1_v2pcc"]
 [ext_resource type="PackedScene" uid="uid://gair34h5au13" path="res://env/boat.tscn" id="2_xnlwn"]
 [ext_resource type="Script" uid="uid://spclfaw6vim8" path="res://state-machine/state_machine.gd" id="3_41srq"]
-[ext_resource type="PackedScene" uid="uid://craer3uahu732" path="res://env/ocean.tscn" id="4_gia3y"]
 [ext_resource type="Script" uid="uid://bqaurt3dx7lcr" path="res://env/weather_state.gd" id="4_xnlwn"]
 [ext_resource type="Resource" uid="uid://bbslls4jqbtd" path="res://env/weather/murky.tres" id="5_ehnpl"]
 [ext_resource type="Script" uid="uid://bh08dk8t4wajw" path="res://events/event.gd" id="8_2x207"]
 [ext_resource type="Resource" uid="uid://kygq1b70vwxx" path="res://env/weather/normal.tres" id="9_2x207"]
+[ext_resource type="PackedScene" uid="uid://craer3uahu732" path="res://env/ocean.tscn" id="10_2x207"]
 [ext_resource type="Script" uid="uid://ddj1tg0ocom15" path="res://events/event_controller.gd" id="10_nxm4b"]
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_1p1aj"]
-frequency = 0.587
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_2x207"]
+noise_type = 0
+frequency = 0.4371
 
-[sub_resource type="NoiseTexture3D" id="NoiseTexture3D_2x207"]
-noise = SubResource("FastNoiseLite_1p1aj")
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_q22xs"]
-size = Vector3(10, 1, 10)
-
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_v2pcc"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ibx6d"]
-albedo_texture = SubResource("PlaceholderTexture2D_v2pcc")
-uv1_triplanar = true
-texture_filter = 2
-
-[sub_resource type="BoxMesh" id="BoxMesh_r77dm"]
-material = SubResource("StandardMaterial3D_ibx6d")
-size = Vector3(10, 1, 10)
+[sub_resource type="NoiseTexture3D" id="NoiseTexture3D_nxm4b"]
+noise = SubResource("FastNoiseLite_2x207")
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_bdoiv"]
 
@@ -55,49 +42,31 @@ volumetric_fog_emission = Color(0.40784314, 0.6784314, 0.627451, 1)
 volumetric_fog_emission_energy = 0.1
 volumetric_fog_length = 100.0
 
-[sub_resource type="CameraAttributesPhysical" id="CameraAttributesPhysical_2x207"]
-
 [node name="World" type="Node3D" unique_id=1885206356]
 script = ExtResource("1_txwho")
 
-[node name="Ocean" parent="." unique_id=1682986744 node_paths=PackedStringArray("offset_target") instance=ExtResource("4_gia3y")]
-offset_target = NodePath("../Barco")
-ocean_wave_velocity = Vector2(0.4, 0)
-ocean_wave_height = 0.73
-ocean_wave_frequency = 0.245
-ocean_random_noise = SubResource("NoiseTexture3D_2x207")
+[node name="Ocean" parent="." unique_id=1682986744 node_paths=PackedStringArray("offset_target") instance=ExtResource("10_2x207")]
+offset_target = NodePath("../Boat")
+ocean_wave_velocity = Vector2(0.655, 0)
+ocean_wave_height = 0.66
+ocean_wave_frequency = 0.195
+ocean_random_noise = SubResource("NoiseTexture3D_nxm4b")
+physics_ocean_buoyancy = 0.5
 
-[node name="Barco" parent="." unique_id=1984134784 instance=ExtResource("2_xnlwn")]
-transform = Transform3D(0.9859031, 0.16731739, 4.1434765e-11, -0.16731739, 0.9859031, -7.0318846e-12, -4.202722e-11, 0, 1, 0, -0.13855629, 0)
-
-[node name="OmniLight3D" parent="Barco" index="2" unique_id=1069310934]
-light_energy = 0.7
-omni_range = 16.0
-omni_attenuation = 1.5
-
-[node name="OmniLight3D2" parent="Barco" index="3" unique_id=1601207262]
-light_energy = 0.7
-omni_range = 16.0
-omni_attenuation = 1.5
-
-[node name="StaticBody3D" type="AnimatableBody3D" parent="." unique_id=1946226583]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 52.77, -78.953)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=2036881564]
-shape = SubResource("BoxShape3D_q22xs")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=1153209476]
-mesh = SubResource("BoxMesh_r77dm")
-
-[node name="Player" parent="." unique_id=444012803 instance=ExtResource("1_v2pcc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7518091, 3.1862197, 0)
-floor_max_angle = 1.4835298
+[node name="Player" parent="." unique_id=444012803 node_paths=PackedStringArray("ocean", "boat") instance=ExtResource("1_v2pcc")]
+transform = Transform3D(-4.3711385e-08, 0, -0.99999994, 0, 0.9999999, 0, 0.99999994, 0, -4.3711385e-08, -1.8193864, 2.7207365, 0)
+ocean = NodePath("../Ocean")
+boat = NodePath("../Boat")
 speed = 1.5
 jump_up_velocity = 4.0
 
+[node name="Boat" parent="." unique_id=1984134784 node_paths=PackedStringArray("player") instance=ExtResource("2_xnlwn")]
+transform = Transform3D(0.99985474, -0.017045528, -2.8080346e-10, 0.017045528, 0.99985474, -4.7871386e-12, 2.8084426e-10, 0, 1, 0, 0.6425346, 0)
+sync_to_physics = false
+player = NodePath("../Player")
+
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=831450697]
 environment = SubResource("Environment_1p1aj")
-camera_attributes = SubResource("CameraAttributesPhysical_2x207")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2087574483]
 transform = Transform3D(1, 0, 0, 0, -0.99999994, 8.742277e-08, 0, -8.742277e-08, -0.99999994, 0, 4, 0)
@@ -132,5 +101,3 @@ metadata/_custom_type_script = "uid://yu7ocf8w215t"
 script = ExtResource("10_nxm4b")
 world = NodePath("..")
 metadata/_custom_type_script = "uid://ddj1tg0ocom15"
-
-[editable path="Barco"]

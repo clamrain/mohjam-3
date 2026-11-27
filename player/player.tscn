@@ -1,24 +1,24 @@
 [gd_scene format=3 uid="uid://d3eosn8fsn87l"]
 
 [ext_resource type="Script" uid="uid://bscdrc3ff5aqo" path="res://player/player.gd" id="1_oul6g"]
-[ext_resource type="Shader" uid="uid://cc0whwd828x21" path="res://rendering/ps1-pp.gdshader" id="2_boad6"]
+[ext_resource type="Material" uid="uid://by0chxgpqthul" path="res://rendering/ps1-pp-material.tres" id="2_2ieo8"]
+[ext_resource type="QuadMesh" uid="uid://caw0o1jvi1whb" path="res://rendering/ps1-pp-mesh.tres" id="3_ebec5"]
 [ext_resource type="Script" uid="uid://i26hhurv68fv" path="res://player/hand_sprite.gd" id="3_g1dw6"]
 [ext_resource type="Script" uid="uid://spclfaw6vim8" path="res://state-machine/state_machine.gd" id="3_g6k8r"]
+[ext_resource type="Script" uid="uid://cpaupwxpnejnv" path="res://player/states/fishing.gd" id="8_hg6s5"]
+[ext_resource type="PackedScene" uid="uid://pnrl6q1knsx0" path="res://gui.tscn" id="9_hg6s5"]
+[ext_resource type="PackedScene" uid="uid://b0r3465wvaub6" path="res://player/fishing_rod.tscn" id="10_8t03j"]
+[ext_resource type="Script" uid="uid://dbf0db4g5bmpv" path="res://player/states/steering.gd" id="10_ebec5"]
 [ext_resource type="Script" uid="uid://ywyc71oxhvnb" path="res://player/states/idle.gd" id="16_c35mf"]
 [ext_resource type="Script" uid="uid://ray80ctwk83e" path="res://player/states/walking.gd" id="17_65viv"]
 [ext_resource type="Script" uid="uid://dmdflcji5806o" path="res://player/states/airborne.gd" id="18_x7c3f"]
 
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_kqu6x"]
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_nxm4b"]
+radius = 0.2
+height = 0.99970704
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_g6k8r"]
-render_priority = 0
-shader = ExtResource("2_boad6")
-shader_parameter/color_depth = 6
-shader_parameter/dithering = true
-shader_parameter/resolution_scale = 4
-
-[sub_resource type="QuadMesh" id="QuadMesh_x7c3f"]
-size = Vector2(2, 2)
+[sub_resource type="ViewportTexture" id="ViewportTexture_80edf"]
+viewport_path = NodePath("SubViewport")
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_yllr7"]
 streams_count = 4
@@ -39,32 +39,40 @@ jump_up_velocity = 6.0
 footstep_frequency = 150.0
 momentum_scale = 0.5
 momentum_retention = 0.75
+push_force = 0.03
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1383565815]
-shape = SubResource("CylinderShape3D_kqu6x")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3501465, 0)
+shape = SubResource("CapsuleShape3D_nxm4b")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=425457945]
 current = true
+near = 0.001
 
 [node name="PostProcessingShader" type="MeshInstance3D" parent="Camera3D" unique_id=2112331768]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.1)
-material_override = SubResource("ShaderMaterial_g6k8r")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.002)
+material_override = ExtResource("2_2ieo8")
 extra_cull_margin = 16384.0
-mesh = SubResource("QuadMesh_x7c3f")
+mesh = ExtResource("3_ebec5")
 
 [node name="HandItem" type="Node3D" parent="Camera3D" unique_id=1348362291]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.452, -0.251, -0.418)
 script = ExtResource("3_g1dw6")
 
-[node name="SpotLight3D" type="SpotLight3D" parent="Camera3D" unique_id=1065752329]
-visible = false
-light_color = Color(0.972982, 0.973236, 0.928868, 1)
-light_energy = 2.0
-distance_fade_enabled = true
-spot_range = 60.0
-spot_attenuation = 0.13
-spot_angle = 43.83
-spot_angle_attenuation = 2.2974
+[node name="RayCast3D" type="RayCast3D" parent="Camera3D" unique_id=1967415858]
+unique_name_in_owner = true
+target_position = Vector3(0, 0, -0.5)
+collision_mask = 2
+hit_from_inside = true
+collide_with_areas = true
+debug_shape_thickness = 5
+
+[node name="GuiViewportSprite" type="Sprite3D" parent="Camera3D" unique_id=998098967]
+transform = Transform3D(0.006, 0, 0, 0, 0.006, 0, 0, 0, 0.006, 0, 0, -0.003)
+pixel_size = 0.3
+fixed_size = true
+alpha_cut = 1
+texture = SubResource("ViewportTexture_80edf")
 
 [node name="FootstepASP" type="AudioStreamPlayer" parent="." unique_id=1565364116]
 stream = SubResource("AudioStreamRandomizer_yllr7")
@@ -88,7 +96,28 @@ script = ExtResource("17_65viv")
 [node name="airborne" type="Node" parent="StateMachine" unique_id=1926361738]
 script = ExtResource("18_x7c3f")
 
+[node name="fishing" type="Node" parent="StateMachine" unique_id=976572424]
+script = ExtResource("8_hg6s5")
+metadata/_custom_type_script = "uid://yu7ocf8w215t"
+
+[node name="steering" type="Node" parent="StateMachine" unique_id=657062929]
+script = ExtResource("10_ebec5")
+metadata/_custom_type_script = "uid://yu7ocf8w215t"
+
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1214199710]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.2136266)
 visible = false
 mesh = SubResource("SphereMesh_4l3e8")
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=1740651401]
+disable_3d = true
+transparent_bg = true
+size = Vector2i(1280, 720)
+
+[node name="GUI" parent="SubViewport" unique_id=119051140 instance=ExtResource("9_hg6s5")]
+unique_name_in_owner = true
+
+[node name="FishingRod" parent="." unique_id=281820376 instance=ExtResource("10_8t03j")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0.5397859, 0.84180236, -2.3594794e-08, 0.84180236, -0.5397859, -3.6796347e-08, 0.24627852, -0.4966042, 1.0483339)
+reeling_speed = 1.5
+reeling_min_threshold = 0.1

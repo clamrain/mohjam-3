@@ -1,5 +1,6 @@
 @tool
 extends Node3D
+class_name Ocean
 
 @export var offset_target: Node3D
 @export var radius: int = 16
@@ -11,6 +12,9 @@ extends Node3D
 @export var ocean_wave_height := 0.2
 @export var ocean_wave_frequency := 0.2
 @export var ocean_random_noise: NoiseTexture3D
+
+@export var physics_interactions: Array[RigidBody3D]
+@export var physics_ocean_buoyancy := 1.0
 
 @onready var template_mesh: MeshInstance3D = $TemplateMesh
 @onready var chunks: Node3D = $Chunks
@@ -49,9 +53,15 @@ func _physics_process(_delta: float) -> void:
 	var q := offset_target.global_basis.get_rotation_quaternion()
 	var twist := Quaternion(0, q.y, 0, q.w).normalized()
 	var tilt := Quaternion(Vector3.UP, n.normalized())
-	offset_target.global_basis = Basis(tilt) * Basis(twist)
 
-	offset_target.global_position.y = points[0].y
+	var new_pos = offset_target.global_position
+	new_pos.y = points[0].y
+	offset_target.global_transform = Transform3D(Basis(tilt) * Basis(twist), new_pos)
+
+	if not Engine.is_editor_hint():
+		for b in physics_interactions:
+			if b.global_position.y < sample_sea_level(Vector2(b.global_position.x, b.global_position.z)):
+				b.apply_central_impulse(physics_ocean_buoyancy * Vector3.UP)
 
 func _refresh_vp_texture():
 	print("refreshing texture")

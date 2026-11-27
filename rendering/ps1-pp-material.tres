@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://by0chxgpqthul"]
+
+[ext_resource type="Shader" uid="uid://cc0whwd828x21" path="res://rendering/ps1-pp.gdshader" id="1_v6qkf"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_v6qkf")
+shader_parameter/color_depth = 6
+shader_parameter/dithering = true
+shader_parameter/resolution_scale = 4

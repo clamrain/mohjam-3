@@ -41,9 +41,9 @@ uniform float time;
 void vertex() {
 	vec3 p = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	vec2 _v = normalize(ocean_wave_velocity) * p.xz * ocean_wave_frequency;
-	float noise = texture(noise_texture, vec3(p.x/64.0,time/(64.0*1000.0*2.0),p.z/64.0)).r;
+	float noise = texture(noise_texture, vec3(p.x/64.0,time/(64.0*1000.0*0.5),p.z/64.0)).r;
 	VERTEX.y += sin(_v.x + _v.y + (time/1000.0)*length(ocean_wave_velocity)) * ocean_wave_height;
-	VERTEX.y += (noise-0.5)*2.0;
+	VERTEX.y += (noise-0.5)*1.0;
 	
 	// Transform normal vector
     NORMAL = normalize((MODELVIEW_MATRIX * vec4(NORMAL, 0.0)).xyz);

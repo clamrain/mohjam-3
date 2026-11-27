@@ -1,0 +1,1080 @@
+[gd_scene format=3 uid="uid://dxj4c4qaer0pw"]
+
+[ext_resource type="Script" uid="uid://c742gbyh7awc7" path="res://env/ocean.gd" id="1_08l5q"]
+[ext_resource type="Shader" uid="uid://b7say5w68uhcn" path="res://env/water_ci.gdshader" id="2_edcqo"]
+[ext_resource type="Shader" uid="uid://82ym1v67ye82" path="res://rendering/ps1_ocean.gdshader" id="3_i6erc"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_r77dm"]
+noise_type = 2
+fractal_octaves = 3
+fractal_lacunarity = 1.145
+fractal_gain = 1.115
+cellular_distance_function = 1
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ibx6d"]
+width = 1024
+height = 1024
+noise = SubResource("FastNoiseLite_r77dm")
+seamless = true
+seamless_blend_skirt = 1.0
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_txwho"]
+noise_type = 2
+fractal_octaves = 3
+fractal_lacunarity = 1.145
+fractal_gain = 1.115
+cellular_distance_function = 1
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_xnlwn"]
+width = 1024
+height = 1024
+noise = SubResource("FastNoiseLite_txwho")
+seamless = true
+as_normal_map = true
+seamless_blend_skirt = 1.0
+bump_strength = 18.1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xnlwn"]
+shader = ExtResource("2_edcqo")
+shader_parameter/water_albedo = Color(0.30383, 0.481499, 0.427535, 1)
+shader_parameter/water_texture = SubResource("NoiseTexture2D_ibx6d")
+shader_parameter/water_texture_normal = SubResource("NoiseTexture2D_xnlwn")
+shader_parameter/animation_speed = 2.0
+shader_parameter/animation_freq = 16.0
+shader_parameter/animation_ampl = 0.005
+shader_parameter/resolution = 256
+shader_parameter/spikiness = 2.550000121125
+shader_parameter/sig_contrast = 15.322000727795
+shader_parameter/sig_brightness = 0.5210000247475
+shader_parameter/uv_scale = 1.0
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_rkd0a"]
+viewport_path = NodePath("Ocean/SubViewport")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_aiymq"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("3_i6erc")
+shader_parameter/albedo_texture = SubResource("ViewportTexture_rkd0a")
+shader_parameter/vertex_jitter_amount = 0.6130000291175
+shader_parameter/jitter_z_coordinate = true
+shader_parameter/jitter_depth_independent = true
+shader_parameter/affine_texture_mapping = false
+shader_parameter/alpha_scissor_threshold = 1.0
+shader_parameter/uv_scale_x = 16.00000076
+shader_parameter/uv_scale_y = 16.00000076
+shader_parameter/ocean_wave_velocity = Vector2(1.13, 0)
+shader_parameter/ocean_wave_height = 10.63
+shader_parameter/ocean_wave_frequency = 0.065
+shader_parameter/time = 0.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_pq06o"]
+material = SubResource("ShaderMaterial_aiymq")
+size = Vector2(16, 16)
+subdivide_width = 15
+subdivide_depth = 15
+orientation = 1
+
+[node name="Ocean" type="Node3D" unique_id=1682986744 node_paths=PackedStringArray("offset_target")]
+script = ExtResource("1_08l5q")
+offset_target = NodePath("Marker3D")
+radius = 8
+ocean_wave_velocity = Vector2(1.13, 0)
+ocean_wave_height = 10.63
+ocean_wave_frequency = 0.065
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=1613835585]
+disable_3d = true
+
+[node name="ColorRect" type="ColorRect" parent="SubViewport" unique_id=2050789998]
+material = SubResource("ShaderMaterial_xnlwn")
+custom_minimum_size = Vector2(512, 512)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TemplateMesh" type="MeshInstance3D" parent="." unique_id=1297508686]
+visible = false
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="Chunks" type="Node3D" parent="." unique_id=534314522]
+
+[node name="@MeshInstance3D@128316" type="MeshInstance3D" parent="Chunks" unique_id=2110508140]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -120)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128317" type="MeshInstance3D" parent="Chunks" unique_id=1978173996]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 0, -104)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128318" type="MeshInstance3D" parent="Chunks" unique_id=1644896627]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, -104)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128319" type="MeshInstance3D" parent="Chunks" unique_id=1723253768]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -104)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128320" type="MeshInstance3D" parent="Chunks" unique_id=1557072410]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -104)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128321" type="MeshInstance3D" parent="Chunks" unique_id=1585094400]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, -104)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128322" type="MeshInstance3D" parent="Chunks" unique_id=676103980]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, -104)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128323" type="MeshInstance3D" parent="Chunks" unique_id=644472678]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 0, -104)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128324" type="MeshInstance3D" parent="Chunks" unique_id=670188951]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -72, 0, -88)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128325" type="MeshInstance3D" parent="Chunks" unique_id=1722872952]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -56, 0, -88)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128326" type="MeshInstance3D" parent="Chunks" unique_id=1444397168]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 0, -88)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128327" type="MeshInstance3D" parent="Chunks" unique_id=64322910]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, -88)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128328" type="MeshInstance3D" parent="Chunks" unique_id=218516956]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -88)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128329" type="MeshInstance3D" parent="Chunks" unique_id=1710310042]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -88)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128330" type="MeshInstance3D" parent="Chunks" unique_id=1551142677]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, -88)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128331" type="MeshInstance3D" parent="Chunks" unique_id=813010423]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, -88)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128332" type="MeshInstance3D" parent="Chunks" unique_id=806882383]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 0, -88)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128333" type="MeshInstance3D" parent="Chunks" unique_id=964174963]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72, 0, -88)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128334" type="MeshInstance3D" parent="Chunks" unique_id=89051141]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 88, 0, -88)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128335" type="MeshInstance3D" parent="Chunks" unique_id=678875167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -88, 0, -72)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128336" type="MeshInstance3D" parent="Chunks" unique_id=816525254]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -72, 0, -72)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128337" type="MeshInstance3D" parent="Chunks" unique_id=1784904630]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -56, 0, -72)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128338" type="MeshInstance3D" parent="Chunks" unique_id=934227203]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 0, -72)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128339" type="MeshInstance3D" parent="Chunks" unique_id=84845237]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, -72)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128340" type="MeshInstance3D" parent="Chunks" unique_id=1821598308]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -72)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128341" type="MeshInstance3D" parent="Chunks" unique_id=1241718728]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -72)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128342" type="MeshInstance3D" parent="Chunks" unique_id=896058402]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, -72)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128343" type="MeshInstance3D" parent="Chunks" unique_id=465760291]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, -72)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128344" type="MeshInstance3D" parent="Chunks" unique_id=1916300352]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 0, -72)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128345" type="MeshInstance3D" parent="Chunks" unique_id=869491177]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72, 0, -72)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128346" type="MeshInstance3D" parent="Chunks" unique_id=371276614]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 88, 0, -72)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128347" type="MeshInstance3D" parent="Chunks" unique_id=592312515]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 104, 0, -72)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128348" type="MeshInstance3D" parent="Chunks" unique_id=1970405064]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -88, 0, -56)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128349" type="MeshInstance3D" parent="Chunks" unique_id=1828745902]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -72, 0, -56)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128350" type="MeshInstance3D" parent="Chunks" unique_id=1502183495]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -56, 0, -56)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128351" type="MeshInstance3D" parent="Chunks" unique_id=1776390575]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 0, -56)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128352" type="MeshInstance3D" parent="Chunks" unique_id=506214566]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, -56)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128353" type="MeshInstance3D" parent="Chunks" unique_id=1298867485]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -56)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128354" type="MeshInstance3D" parent="Chunks" unique_id=2084727038]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -56)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128355" type="MeshInstance3D" parent="Chunks" unique_id=112542129]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, -56)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128356" type="MeshInstance3D" parent="Chunks" unique_id=1314639654]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, -56)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128357" type="MeshInstance3D" parent="Chunks" unique_id=1718606027]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 0, -56)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128358" type="MeshInstance3D" parent="Chunks" unique_id=457974528]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72, 0, -56)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128359" type="MeshInstance3D" parent="Chunks" unique_id=882750282]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 88, 0, -56)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128360" type="MeshInstance3D" parent="Chunks" unique_id=1363443512]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 104, 0, -56)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128361" type="MeshInstance3D" parent="Chunks" unique_id=1606962660]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -104, 0, -40)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128362" type="MeshInstance3D" parent="Chunks" unique_id=1029107528]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -88, 0, -40)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128363" type="MeshInstance3D" parent="Chunks" unique_id=1453019729]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -72, 0, -40)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128364" type="MeshInstance3D" parent="Chunks" unique_id=1952887967]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -56, 0, -40)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128365" type="MeshInstance3D" parent="Chunks" unique_id=2094071646]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 0, -40)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128366" type="MeshInstance3D" parent="Chunks" unique_id=381026629]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, -40)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128367" type="MeshInstance3D" parent="Chunks" unique_id=2112237216]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -40)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128368" type="MeshInstance3D" parent="Chunks" unique_id=587364008]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -40)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128369" type="MeshInstance3D" parent="Chunks" unique_id=1573143702]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, -40)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128370" type="MeshInstance3D" parent="Chunks" unique_id=1187213906]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, -40)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128371" type="MeshInstance3D" parent="Chunks" unique_id=416850569]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 0, -40)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128372" type="MeshInstance3D" parent="Chunks" unique_id=772131486]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72, 0, -40)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128373" type="MeshInstance3D" parent="Chunks" unique_id=1793045302]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 88, 0, -40)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128374" type="MeshInstance3D" parent="Chunks" unique_id=455844806]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 104, 0, -40)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128375" type="MeshInstance3D" parent="Chunks" unique_id=666808975]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 120, 0, -40)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128376" type="MeshInstance3D" parent="Chunks" unique_id=317831196]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -104, 0, -24)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128377" type="MeshInstance3D" parent="Chunks" unique_id=715402556]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -88, 0, -24)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128378" type="MeshInstance3D" parent="Chunks" unique_id=492239380]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -72, 0, -24)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128379" type="MeshInstance3D" parent="Chunks" unique_id=1352075810]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -56, 0, -24)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128380" type="MeshInstance3D" parent="Chunks" unique_id=1320157170]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 0, -24)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128381" type="MeshInstance3D" parent="Chunks" unique_id=1164788885]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, -24)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128382" type="MeshInstance3D" parent="Chunks" unique_id=1983188950]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -24)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128383" type="MeshInstance3D" parent="Chunks" unique_id=303656901]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -24)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128384" type="MeshInstance3D" parent="Chunks" unique_id=1240049147]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, -24)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128385" type="MeshInstance3D" parent="Chunks" unique_id=269694831]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, -24)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128386" type="MeshInstance3D" parent="Chunks" unique_id=617807500]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 0, -24)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128387" type="MeshInstance3D" parent="Chunks" unique_id=1709725880]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72, 0, -24)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128388" type="MeshInstance3D" parent="Chunks" unique_id=1350526592]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 88, 0, -24)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128389" type="MeshInstance3D" parent="Chunks" unique_id=1310833808]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 104, 0, -24)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128390" type="MeshInstance3D" parent="Chunks" unique_id=1612050342]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 120, 0, -24)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128391" type="MeshInstance3D" parent="Chunks" unique_id=500297438]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -104, 0, -8)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128392" type="MeshInstance3D" parent="Chunks" unique_id=304714635]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -88, 0, -8)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128393" type="MeshInstance3D" parent="Chunks" unique_id=300876104]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -72, 0, -8)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128394" type="MeshInstance3D" parent="Chunks" unique_id=267296443]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -56, 0, -8)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128395" type="MeshInstance3D" parent="Chunks" unique_id=1394439057]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 0, -8)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128396" type="MeshInstance3D" parent="Chunks" unique_id=1927032327]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, -8)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128397" type="MeshInstance3D" parent="Chunks" unique_id=1548861372]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -8)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128398" type="MeshInstance3D" parent="Chunks" unique_id=1970455217]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -8)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128399" type="MeshInstance3D" parent="Chunks" unique_id=787423594]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, -8)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128400" type="MeshInstance3D" parent="Chunks" unique_id=1765938148]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, -8)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128401" type="MeshInstance3D" parent="Chunks" unique_id=1504933564]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 0, -8)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128402" type="MeshInstance3D" parent="Chunks" unique_id=236562394]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72, 0, -8)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128403" type="MeshInstance3D" parent="Chunks" unique_id=1111483874]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 88, 0, -8)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128404" type="MeshInstance3D" parent="Chunks" unique_id=1384436605]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 104, 0, -8)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128405" type="MeshInstance3D" parent="Chunks" unique_id=1191093775]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 120, 0, -8)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128406" type="MeshInstance3D" parent="Chunks" unique_id=515495582]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -120, 0, 8)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128407" type="MeshInstance3D" parent="Chunks" unique_id=1788218329]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -104, 0, 8)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128408" type="MeshInstance3D" parent="Chunks" unique_id=1785214603]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -88, 0, 8)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128409" type="MeshInstance3D" parent="Chunks" unique_id=366292505]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -72, 0, 8)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128410" type="MeshInstance3D" parent="Chunks" unique_id=822849507]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -56, 0, 8)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128411" type="MeshInstance3D" parent="Chunks" unique_id=220413273]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 0, 8)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128412" type="MeshInstance3D" parent="Chunks" unique_id=1620807326]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, 8)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128413" type="MeshInstance3D" parent="Chunks" unique_id=1650073875]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 8)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128414" type="MeshInstance3D" parent="Chunks" unique_id=755733660]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 8)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128415" type="MeshInstance3D" parent="Chunks" unique_id=1475206190]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 8)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128416" type="MeshInstance3D" parent="Chunks" unique_id=2089151720]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, 8)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128417" type="MeshInstance3D" parent="Chunks" unique_id=51318369]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 0, 8)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128418" type="MeshInstance3D" parent="Chunks" unique_id=1792116092]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72, 0, 8)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128419" type="MeshInstance3D" parent="Chunks" unique_id=892619546]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 88, 0, 8)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128420" type="MeshInstance3D" parent="Chunks" unique_id=1359747595]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 104, 0, 8)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128421" type="MeshInstance3D" parent="Chunks" unique_id=2124894202]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 120, 0, 8)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128422" type="MeshInstance3D" parent="Chunks" unique_id=1188082206]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -104, 0, 24)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128423" type="MeshInstance3D" parent="Chunks" unique_id=1123606162]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -88, 0, 24)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128424" type="MeshInstance3D" parent="Chunks" unique_id=1663019278]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -72, 0, 24)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128425" type="MeshInstance3D" parent="Chunks" unique_id=1135685257]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -56, 0, 24)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128426" type="MeshInstance3D" parent="Chunks" unique_id=301142836]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 0, 24)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128427" type="MeshInstance3D" parent="Chunks" unique_id=1937160916]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, 24)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128428" type="MeshInstance3D" parent="Chunks" unique_id=1626943628]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 24)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128429" type="MeshInstance3D" parent="Chunks" unique_id=2093544999]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 24)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128430" type="MeshInstance3D" parent="Chunks" unique_id=1534028132]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 24)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128431" type="MeshInstance3D" parent="Chunks" unique_id=2095165478]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, 24)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128432" type="MeshInstance3D" parent="Chunks" unique_id=2133222500]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 0, 24)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128433" type="MeshInstance3D" parent="Chunks" unique_id=184490101]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72, 0, 24)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128434" type="MeshInstance3D" parent="Chunks" unique_id=243950436]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 88, 0, 24)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128435" type="MeshInstance3D" parent="Chunks" unique_id=1839011402]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 104, 0, 24)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128436" type="MeshInstance3D" parent="Chunks" unique_id=1830597812]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 120, 0, 24)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128437" type="MeshInstance3D" parent="Chunks" unique_id=1042021044]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -104, 0, 40)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128438" type="MeshInstance3D" parent="Chunks" unique_id=805731219]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -88, 0, 40)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128439" type="MeshInstance3D" parent="Chunks" unique_id=1191250445]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -72, 0, 40)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128440" type="MeshInstance3D" parent="Chunks" unique_id=624359780]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -56, 0, 40)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128441" type="MeshInstance3D" parent="Chunks" unique_id=872847583]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 0, 40)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128442" type="MeshInstance3D" parent="Chunks" unique_id=136504094]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, 40)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128443" type="MeshInstance3D" parent="Chunks" unique_id=611922331]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 40)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128444" type="MeshInstance3D" parent="Chunks" unique_id=708577274]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 40)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128445" type="MeshInstance3D" parent="Chunks" unique_id=973486855]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 40)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128446" type="MeshInstance3D" parent="Chunks" unique_id=1329144474]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, 40)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128447" type="MeshInstance3D" parent="Chunks" unique_id=853322821]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 0, 40)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128448" type="MeshInstance3D" parent="Chunks" unique_id=1469158389]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72, 0, 40)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128449" type="MeshInstance3D" parent="Chunks" unique_id=1133554855]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 88, 0, 40)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128450" type="MeshInstance3D" parent="Chunks" unique_id=425234537]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 104, 0, 40)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128451" type="MeshInstance3D" parent="Chunks" unique_id=482277192]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 120, 0, 40)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128452" type="MeshInstance3D" parent="Chunks" unique_id=505754179]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -104, 0, 56)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128453" type="MeshInstance3D" parent="Chunks" unique_id=2012184501]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -88, 0, 56)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128454" type="MeshInstance3D" parent="Chunks" unique_id=1026595962]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -72, 0, 56)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128455" type="MeshInstance3D" parent="Chunks" unique_id=748379802]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -56, 0, 56)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128456" type="MeshInstance3D" parent="Chunks" unique_id=1826637285]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 0, 56)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128457" type="MeshInstance3D" parent="Chunks" unique_id=430178331]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, 56)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128458" type="MeshInstance3D" parent="Chunks" unique_id=304417049]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 56)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128459" type="MeshInstance3D" parent="Chunks" unique_id=45547790]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 56)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128460" type="MeshInstance3D" parent="Chunks" unique_id=1946856582]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 56)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128461" type="MeshInstance3D" parent="Chunks" unique_id=359598581]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, 56)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128462" type="MeshInstance3D" parent="Chunks" unique_id=1568314755]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 0, 56)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128463" type="MeshInstance3D" parent="Chunks" unique_id=1737578554]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72, 0, 56)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128464" type="MeshInstance3D" parent="Chunks" unique_id=1613581763]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 88, 0, 56)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128465" type="MeshInstance3D" parent="Chunks" unique_id=1991292974]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 104, 0, 56)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128466" type="MeshInstance3D" parent="Chunks" unique_id=575794436]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 120, 0, 56)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128467" type="MeshInstance3D" parent="Chunks" unique_id=1144334027]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -88, 0, 72)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128468" type="MeshInstance3D" parent="Chunks" unique_id=1305602501]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -72, 0, 72)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128469" type="MeshInstance3D" parent="Chunks" unique_id=1707940458]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -56, 0, 72)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128470" type="MeshInstance3D" parent="Chunks" unique_id=447516091]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 0, 72)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128471" type="MeshInstance3D" parent="Chunks" unique_id=1228370051]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, 72)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128472" type="MeshInstance3D" parent="Chunks" unique_id=1065436799]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 72)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128473" type="MeshInstance3D" parent="Chunks" unique_id=65453628]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 72)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128474" type="MeshInstance3D" parent="Chunks" unique_id=107357621]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 72)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128475" type="MeshInstance3D" parent="Chunks" unique_id=423527209]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, 72)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128476" type="MeshInstance3D" parent="Chunks" unique_id=33264519]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 0, 72)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128477" type="MeshInstance3D" parent="Chunks" unique_id=1729267039]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72, 0, 72)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128478" type="MeshInstance3D" parent="Chunks" unique_id=1158623147]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 88, 0, 72)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128479" type="MeshInstance3D" parent="Chunks" unique_id=686121289]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 104, 0, 72)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128480" type="MeshInstance3D" parent="Chunks" unique_id=186441545]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -88, 0, 88)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128481" type="MeshInstance3D" parent="Chunks" unique_id=1372321143]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -72, 0, 88)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128482" type="MeshInstance3D" parent="Chunks" unique_id=1164893818]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -56, 0, 88)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128483" type="MeshInstance3D" parent="Chunks" unique_id=2109384101]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 0, 88)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128484" type="MeshInstance3D" parent="Chunks" unique_id=1212112987]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, 88)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128485" type="MeshInstance3D" parent="Chunks" unique_id=1343247809]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 88)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128486" type="MeshInstance3D" parent="Chunks" unique_id=1555907998]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 88)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128487" type="MeshInstance3D" parent="Chunks" unique_id=1472371130]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 88)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128488" type="MeshInstance3D" parent="Chunks" unique_id=291811420]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, 88)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128489" type="MeshInstance3D" parent="Chunks" unique_id=2021999669]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 0, 88)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128490" type="MeshInstance3D" parent="Chunks" unique_id=1997562692]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72, 0, 88)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128491" type="MeshInstance3D" parent="Chunks" unique_id=1897216071]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 88, 0, 88)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128492" type="MeshInstance3D" parent="Chunks" unique_id=1685369011]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 104, 0, 88)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128493" type="MeshInstance3D" parent="Chunks" unique_id=1179643125]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -72, 0, 104)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128494" type="MeshInstance3D" parent="Chunks" unique_id=1305141676]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -56, 0, 104)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128495" type="MeshInstance3D" parent="Chunks" unique_id=869740415]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 0, 104)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128496" type="MeshInstance3D" parent="Chunks" unique_id=211399242]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, 104)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128497" type="MeshInstance3D" parent="Chunks" unique_id=1569996643]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 104)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128498" type="MeshInstance3D" parent="Chunks" unique_id=879496763]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 104)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128499" type="MeshInstance3D" parent="Chunks" unique_id=1822181030]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 104)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128500" type="MeshInstance3D" parent="Chunks" unique_id=1841225004]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, 104)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128501" type="MeshInstance3D" parent="Chunks" unique_id=1694591960]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 0, 104)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128502" type="MeshInstance3D" parent="Chunks" unique_id=1100383684]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72, 0, 104)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128503" type="MeshInstance3D" parent="Chunks" unique_id=8412791]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 88, 0, 104)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128504" type="MeshInstance3D" parent="Chunks" unique_id=1985527085]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 0, 120)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128505" type="MeshInstance3D" parent="Chunks" unique_id=1518327967]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, 120)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128506" type="MeshInstance3D" parent="Chunks" unique_id=887595481]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 120)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128507" type="MeshInstance3D" parent="Chunks" unique_id=2107371215]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 120)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128508" type="MeshInstance3D" parent="Chunks" unique_id=983340766]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 120)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128509" type="MeshInstance3D" parent="Chunks" unique_id=727467733]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, 120)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="@MeshInstance3D@128510" type="MeshInstance3D" parent="Chunks" unique_id=969346420]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56, 0, 120)
+extra_cull_margin = 16.0
+mesh = SubResource("QuadMesh_pq06o")
+
+[node name="Marker3D" type="Marker3D" parent="." unique_id=2092744989]
+transform = Transform3D(0.99982035, 0.01895564, 3.2400072e-10, -0.01895564, 0.99982035, -6.1427443e-12, -3.2405892e-10, 0, 1, 0, 10.629865, 0)

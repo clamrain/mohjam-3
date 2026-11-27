@@ -3,6 +3,9 @@ class_name Player
 
 ## the roach spawners aren't the only thing held together by duct tape it seems...
 
+@export var ocean: Ocean
+@export var boat: Boat
+
 @export var fov_switch_duration: float = 0.2
 @export var speed: float = 5.0
 @export var jump_up_velocity: float = 4.5
@@ -10,8 +13,10 @@ class_name Player
 @export var footstep_frequency: float = 1.0
 @export_range(0.0, 1.0) var momentum_scale: float = 0.1
 @export_range(0.0, 1.0) var momentum_retention: float = 0.5
+@export var push_force := 1.0
 
 @export var max_health: int = 100
+@export var hand_item_anim_speed := 0.5
 
 @onready var health: float = float(max_health)
 @onready var camera: Camera3D = $Camera3D
@@ -19,6 +24,11 @@ class_name Player
 @onready var footstep_asp: AudioStreamPlayer = $FootstepASP
 @onready var damage_asp: AudioStreamPlayer = $DamageASP
 @onready var damage_timer: Timer = $DamageTimer
+@onready var state_machine: StateMachine = $StateMachine
+@onready var fishing_rod: Node3D = $FishingRod
+
+@onready var gaze_rc: RayCast3D = %RayCast3D
+@onready var gui: Control = %GUI
 
 var _footstep_progress = 0.0
 var dps: float = 0.0
@@ -50,49 +60,6 @@ func _process(delta):
 var _last_velocity := velocity
 var _last_is_on_floor = false
 func _physics_process(delta: float) -> void:
-	# pov: you've never heard of state machines before
-	# var is_on_floor = is_on_floor()
-	# var _momentum_scale = momentum_scale
-	# var input_dir := Input.get_vector("walk_left", "walk_right", "walk_forward", "walk_backward")
-	# var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
-	# if direction:
-	# 	if is_on_floor:
-	# 		velocity.x = direction.x * speed
-	# 		velocity.z = direction.z * speed
-	# 		if Input.is_action_pressed("sprint") or true:
-	# 			velocity.x += _momentum.x * _momentum_scale
-	# 			velocity.z += _momentum.z * _momentum_scale
-				
-	# 	else:
-	# 		velocity.x = _momentum.x
-	# 		velocity.z = _momentum.z
-	# else:
-	# 	if not is_on_floor:
-	# 		_momentum_scale = 1.0
-	# 	velocity.x = _momentum.x * _momentum_scale
-	# 	velocity.z = _momentum.z * _momentum_scale
-
-	# if is_on_floor:
-	# 	_footstep_progress += velocity.length()
-	# 	if Input.is_action_pressed("jump"):
-	# 		velocity.y = jump_up_velocity
-	# else:
-	# 	velocity += get_gravity() * delta
-
-	# if is_on_floor and not _last_is_on_floor:
-	# # 	pass
-	# # 	_momentum = Vector3.ZERO
-	# 	footstep_asp.play()
-	# 	var rotated_momentum
-	# 	if direction:
-	# 		rotated_momentum = _momentum.rotated(_momentum.cross(direction).normalized(), acos(_momentum.normalized().dot(direction.normalized())))
-	# 	else:
-	# 		rotated_momentum = Vector3.ZERO
-	# 	_momentum = rotated_momentum * momentum_retention + velocity * (1.0-momentum_retention)
-	# # 	#_momentum /= 2.0
-	# # 	#print("switch direction")
-	# else:
-	# 	_momentum = _momentum * momentum_retention + velocity * (1.0-momentum_retention)	
 	_momentum = _momentum * _momentum_retention + velocity * (1.0 - _momentum_retention)
 
 	if _footstep_progress >= footstep_frequency:
@@ -101,7 +68,7 @@ func _physics_process(delta: float) -> void:
 
 	_update_fov()
 	_update_health(delta)
-	#_check_raycast()
+	_check_raycast()
 	
 	# print("momentum: %v" % _momentum)
 	# print("m length: %d" % _momentum.length())
@@ -114,6 +81,11 @@ func _physics_process(delta: float) -> void:
 	
 	_last_velocity = velocity
 	_last_is_on_floor = is_on_floor
+
+	for i in get_slide_collision_count():
+		var c = get_slide_collision(i)
+		if c.get_collider() is RigidBody3D:
+			c.get_collider().apply_central_impulse(-c.get_normal() * push_force)
 
 var _fov = 0
 func _update_fov():
@@ -182,3 +154,46 @@ func _set_fov(value: int):
 
 func _set_sensitivity(value: int):
 	_mouse_sensitivity = value / 50.0
+
+var current_collider_id := ""
+func _check_raycast():
+	if gaze_rc.is_colliding():
+		var collider = gaze_rc.get_collider()
+		if collider is CollisionObject3D:
+			if current_collider_id != collider.name:
+				on_raycast_exit(current_collider_id)
+				on_raycast_enter(collider.name)
+			current_collider_id = collider.name
+		elif current_collider_id != "":
+			on_raycast_exit(current_collider_id)
+			current_collider_id = ""
+	elif current_collider_id != "":
+		on_raycast_exit(current_collider_id)
+		current_collider_id = ""
+
+var interact_gui_shown := false
+var fishing_rod_tween: Tween
+@onready var fishing_rod_origin = fishing_rod.position
+func on_raycast_enter(collider_id: String):
+	if collider_id == "ConsoleArea":
+		gui.show_text("Operate Ship [E]")
+		interact_gui_shown = true
+	elif collider_id == "FishArea":
+		gui.show_text("Fish [E]")
+		if fishing_rod_tween and fishing_rod_tween.is_running():
+			fishing_rod_tween.kill()
+		if not fishing_rod_tween or not fishing_rod_tween.is_valid():
+			fishing_rod_tween = create_tween()
+		fishing_rod_tween.tween_property(fishing_rod, "position:z", fishing_rod_origin.z-0.75, hand_item_anim_speed)
+		interact_gui_shown = true
+
+func on_raycast_exit(collider_id: String):
+	if interact_gui_shown:
+		gui.hide_text()
+		interact_gui_shown = false
+	if collider_id == "FishArea" and state_machine.current_state.name != "fishing":
+		if fishing_rod_tween and fishing_rod_tween.is_running():
+			fishing_rod_tween.kill()
+		if not fishing_rod_tween or not fishing_rod_tween.is_valid():
+			fishing_rod_tween = create_tween()
+		fishing_rod_tween.tween_property(fishing_rod, "position:z", fishing_rod_origin.z, hand_item_anim_speed)
