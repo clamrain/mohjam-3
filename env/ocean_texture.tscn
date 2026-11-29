@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://synrq43n0bvq"]
+
+[ext_resource type="Shader" uid="uid://b7say5w68uhcn" path="res://env/water_ci.gdshader" id="1_68nyi"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_r77dm"]
+noise_type = 2
+seed = 6
+frequency = 0.04
+fractal_octaves = 3
+fractal_lacunarity = 1.145
+fractal_gain = 1.115
+cellular_distance_function = 1
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ibx6d"]
+width = 2048
+height = 2048
+noise = SubResource("FastNoiseLite_r77dm")
+seamless = true
+seamless_blend_skirt = 0.03
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xnlwn"]
+shader = ExtResource("1_68nyi")
+shader_parameter/water_albedo = Color(2.6471912e-06, 0.5044724, 0.5073856, 1)
+shader_parameter/water_texture = SubResource("NoiseTexture2D_ibx6d")
+shader_parameter/animation_speed = 0.0
+shader_parameter/animation_freq = 0.0
+shader_parameter/animation_ampl = 0.0
+shader_parameter/resolution = 256
+shader_parameter/spikiness = 1.6770000796575
+shader_parameter/sig_contrast = 3.5060001665350002
+shader_parameter/sig_brightness = 0.8850000420375
+shader_parameter/uv_scale = 1.0
+
+[node name="OceanTexture" type="Control" unique_id=1163819141]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1794968072]
+material = SubResource("ShaderMaterial_xnlwn")
+custom_minimum_size = Vector2(2048, 2048)
+layout_mode = 1
+offset_right = 2048.0
+offset_bottom = 2048.0

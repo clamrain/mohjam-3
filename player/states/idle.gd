@@ -11,10 +11,16 @@ func physics_process(_delta):
 		interact_pressed = true
 	if Input.is_action_just_released("interact") and interact_pressed:
 		interact_pressed = false
-		if host.current_collider_id == "FishArea":
-			transition("fishing")
-		if host.current_collider_id == "ConsoleArea":
-			transition("steering")
+		if host.current_collider:
+			match(host.current_collider.name):
+				"FishArea":
+					transition("fishing")
+				"ConsoleArea":
+					transition("steering")
+				"DoorArea":
+					var door = host.current_collider.get_parent()
+					if not door.anim_player.is_playing():
+						door.toggle()
 
 	if Input.is_action_pressed("jump"):
 		host.velocity.y = host.jump_up_velocity

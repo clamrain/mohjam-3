@@ -31,7 +31,6 @@ void fragment() {
 	_uv.x += sin(TIME * animation_speed + (_uv.x + _uv.y) * animation_freq) * animation_ampl;
 	_uv.y += cos(TIME * animation_speed + (_uv.x + _uv.y) * animation_freq) * animation_ampl;
 	
-	
 	vec3 tex = pow(texture(water_texture, _uv).rgb, vec3(spikiness));
 	vec3 tex_normal = pow(texture(water_texture_normal, _uv).rgb, vec3(spikiness));
 	
@@ -39,7 +38,7 @@ void fragment() {
 	albedo += tex;
 	albedo = sigmoid(albedo);
 	
-	NORMAL_MAP = tex_normal;
+	//NORMAL_MAP = tex_normal;
 	//ROUGHNESS = 0.2;
 	COLOR.rgb = albedo;
 	//ALBEDO = vec3(mod(_uv.x, 1.0), mod(_uv.y, 1.0), 0.0);

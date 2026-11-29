@@ -155,30 +155,32 @@ func _set_fov(value: int):
 func _set_sensitivity(value: int):
 	_mouse_sensitivity = value / 50.0
 
-var current_collider_id := ""
+var current_collider: CollisionObject3D = null
 func _check_raycast():
 	if gaze_rc.is_colliding():
 		var collider = gaze_rc.get_collider()
 		if collider is CollisionObject3D:
-			if current_collider_id != collider.name:
-				on_raycast_exit(current_collider_id)
-				on_raycast_enter(collider.name)
-			current_collider_id = collider.name
-		elif current_collider_id != "":
-			on_raycast_exit(current_collider_id)
-			current_collider_id = ""
-	elif current_collider_id != "":
-		on_raycast_exit(current_collider_id)
-		current_collider_id = ""
+			if current_collider != collider:
+				on_raycast_exit(current_collider)
+				on_raycast_enter(collider)
+			current_collider = collider
+		elif current_collider != null:
+			on_raycast_exit(current_collider)
+			current_collider = null
+	elif current_collider != null:
+		on_raycast_exit(current_collider)
+		current_collider = null
 
 var interact_gui_shown := false
 var fishing_rod_tween: Tween
 @onready var fishing_rod_origin = fishing_rod.position
-func on_raycast_enter(collider_id: String):
-	if collider_id == "ConsoleArea":
+func on_raycast_enter(collider: CollisionObject3D):
+	if not collider:
+		return
+	if collider.name == "ConsoleArea":
 		gui.show_text("Operate Ship [E]")
 		interact_gui_shown = true
-	elif collider_id == "FishArea":
+	elif collider.name == "FishArea":
 		gui.show_text("Fish [E]")
 		if fishing_rod_tween and fishing_rod_tween.is_running():
 			fishing_rod_tween.kill()
@@ -186,12 +188,18 @@ func on_raycast_enter(collider_id: String):
 			fishing_rod_tween = create_tween()
 		fishing_rod_tween.tween_property(fishing_rod, "position:z", fishing_rod_origin.z-0.75, hand_item_anim_speed)
 		interact_gui_shown = true
+	elif collider.name == "DoorArea":
+		if collider.get_parent().open:
+			gui.show_text("Close [E]")
+		else:
+			gui.show_text("Open [E]")
+		interact_gui_shown = true
 
-func on_raycast_exit(collider_id: String):
+func on_raycast_exit(collider: CollisionObject3D):
 	if interact_gui_shown:
 		gui.hide_text()
 		interact_gui_shown = false
-	if collider_id == "FishArea" and state_machine.current_state.name != "fishing":
+	if collider and collider.name == "FishArea" and state_machine.current_state.name != "fishing":
 		if fishing_rod_tween and fishing_rod_tween.is_running():
 			fishing_rod_tween.kill()
 		if not fishing_rod_tween or not fishing_rod_tween.is_valid():
