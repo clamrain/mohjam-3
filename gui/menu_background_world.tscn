@@ -1,0 +1,143 @@
+[gd_scene format=3 uid="uid://bejowlnpu4ph1"]
+
+[ext_resource type="Script" uid="uid://co5yh8n22stpn" path="res://env/world.gd" id="1_u4cx1"]
+[ext_resource type="PackedScene" uid="uid://craer3uahu732" path="res://env/ocean.tscn" id="2_h2eox"]
+[ext_resource type="Material" uid="uid://by0chxgpqthul" path="res://rendering/ps1-pp-material.tres" id="3_kld73"]
+[ext_resource type="QuadMesh" uid="uid://caw0o1jvi1whb" path="res://rendering/ps1-pp-mesh.tres" id="4_cp8yi"]
+[ext_resource type="PackedScene" uid="uid://gair34h5au13" path="res://env/boat.tscn" id="4_rw8p4"]
+[ext_resource type="Script" uid="uid://spclfaw6vim8" path="res://state-machine/state_machine.gd" id="5_cp8yi"]
+[ext_resource type="Script" uid="uid://i26hhurv68fv" path="res://player/hand_sprite.gd" id="5_s88w2"]
+[ext_resource type="Script" uid="uid://bqaurt3dx7lcr" path="res://env/weather_state.gd" id="6_s88w2"]
+[ext_resource type="Script" uid="uid://bh08dk8t4wajw" path="res://events/event.gd" id="7_i30ep"]
+[ext_resource type="Resource" uid="uid://kygq1b70vwxx" path="res://env/weather/normal.tres" id="8_vgwc1"]
+[ext_resource type="Resource" uid="uid://bbslls4jqbtd" path="res://env/weather/murky.tres" id="9_c1x07"]
+[ext_resource type="Script" uid="uid://ddj1tg0ocom15" path="res://events/event_controller.gd" id="10_ssply"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_2x207"]
+noise_type = 0
+frequency = 0.4371
+
+[sub_resource type="NoiseTexture3D" id="NoiseTexture3D_nxm4b"]
+noise = SubResource("FastNoiseLite_2x207")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_i30ep"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_vgwc1"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_bdoiv"]
+
+[sub_resource type="Sky" id="Sky_2x207"]
+sky_material = SubResource("ProceduralSkyMaterial_bdoiv")
+
+[sub_resource type="Environment" id="Environment_1p1aj"]
+background_mode = 2
+sky = SubResource("Sky_2x207")
+ambient_light_source = 2
+ambient_light_color = Color(0.34901962, 0.5803922, 0.46666667, 1)
+ambient_light_energy = 0.0
+tonemap_mode = 3
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.40784314, 0.6784314, 0.627451, 1)
+fog_light_energy = 0.0
+fog_density = 1.0
+fog_depth_begin = 0.0
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.1
+volumetric_fog_albedo = Color(0.348, 0.58, 0.46786666, 1)
+volumetric_fog_emission = Color(0.348, 0.58, 0.46786666, 1)
+volumetric_fog_emission_energy = 0.1
+volumetric_fog_length = 100.0
+
+[node name="World" type="Node3D" unique_id=1885206356]
+script = ExtResource("1_u4cx1")
+
+[node name="Ocean" parent="." unique_id=1682986744 node_paths=PackedStringArray("offset_target") instance=ExtResource("2_h2eox")]
+offset_target = NodePath("../Boat")
+ocean_wave_velocity = Vector2(0.655, 0)
+ocean_wave_frequency = 0.195
+ocean_random_noise = SubResource("NoiseTexture3D_nxm4b")
+physics_ocean_buoyancy = 0.5
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=425457945]
+transform = Transform3D(0.9864456, 0, 0.16408874, 0, 1, 0, -0.16408874, 0, 0.9864456, 7.9859953, 3.6359835, 9.179046)
+current = true
+near = 0.001
+
+[node name="PostProcessingShader" type="MeshInstance3D" parent="Camera3D" unique_id=2112331768]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.002)
+material_override = ExtResource("3_kld73")
+extra_cull_margin = 16384.0
+mesh = ExtResource("4_cp8yi")
+
+[node name="HandItem" type="Node3D" parent="Camera3D" unique_id=1348362291]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.452, -0.251, -0.418)
+script = ExtResource("5_s88w2")
+
+[node name="RayCast3D" type="RayCast3D" parent="Camera3D" unique_id=1967415858]
+unique_name_in_owner = true
+target_position = Vector3(0, 0, -0.5)
+collision_mask = 2
+hit_from_inside = true
+collide_with_areas = true
+debug_shape_thickness = 5
+
+[node name="GuiViewportSprite" type="Sprite3D" parent="Camera3D" unique_id=998098967]
+transform = Transform3D(0.006, 0, 0, 0, 0.006, 0, 0, 0, 0.006, 0, 0, -0.003)
+pixel_size = 0.3
+fixed_size = true
+alpha_cut = 1
+texture = SubResource("ViewportTexture_i30ep")
+
+[node name="Boat" parent="." unique_id=1984134784 node_paths=PackedStringArray("player") instance=ExtResource("4_rw8p4")]
+transform = Transform3D(0.99226946, -0.1241019, -2.7529148e-10, 0.1241019, 0.99226946, -3.443036e-11, 2.774362e-10, 0, 1, 0, -0.21323512, 0)
+sync_to_physics = false
+player = NodePath("")
+
+[node name="Quadsphere" parent="Boat/Meshes" parent_id_path=PackedInt32Array(1984134784, 1952570951) index="17" unique_id=1467806029]
+visible = false
+
+[node name="GuiViewportSprite" parent="Boat/Camera3D" parent_id_path=PackedInt32Array(1984134784, 1489780718) index="1" unique_id=1426931406]
+texture = SubResource("ViewportTexture_vgwc1")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=831450697]
+environment = SubResource("Environment_1p1aj")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2087574483]
+transform = Transform3D(1, 0, 0, 0, -0.99999994, 8.742277e-08, 0, -8.742277e-08, -0.99999994, 0, 4, 0)
+light_energy = 0.0
+
+[node name="WeatherStateMachine" type="Node" parent="." unique_id=1097446034 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("5_cp8yi")
+initial_state = NodePath("madness")
+metadata/_custom_type_script = "uid://spclfaw6vim8"
+
+[node name="calm" type="Node" parent="WeatherStateMachine" unique_id=720630593 node_paths=PackedStringArray("next_state", "__apply_weather_world")]
+script = ExtResource("6_s88w2")
+duration_sec = 60
+next_state = NodePath("../madness")
+events = Array[ExtResource("7_i30ep")]([ExtResource("8_vgwc1")])
+sun_angle_start = 180.0
+sun_angle_end = 360.0
+__apply_weather_res = ExtResource("8_vgwc1")
+__apply_weather_world = NodePath("../..")
+metadata/_custom_type_script = "uid://yu7ocf8w215t"
+
+[node name="madness" type="Node" parent="WeatherStateMachine" unique_id=823954604 node_paths=PackedStringArray("next_state", "__apply_weather_world")]
+script = ExtResource("6_s88w2")
+duration_sec = 60
+next_state = NodePath("../calm")
+events = Array[ExtResource("7_i30ep")]([ExtResource("9_c1x07")])
+sun_angle_end = 180.0
+__apply_weather_res = ExtResource("9_c1x07")
+__apply_weather_world = NodePath("../..")
+metadata/_custom_type_script = "uid://yu7ocf8w215t"
+
+[node name="EventController" type="Node" parent="." unique_id=919539181 node_paths=PackedStringArray("world")]
+script = ExtResource("10_ssply")
+world = NodePath("..")
+metadata/_custom_type_script = "uid://ddj1tg0ocom15"
+
+[editable path="Boat"]

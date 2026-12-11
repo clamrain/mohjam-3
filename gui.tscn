@@ -1,72 +1,9 @@
 [gd_scene format=3 uid="uid://pnrl6q1knsx0"]
 
+[ext_resource type="Theme" uid="uid://caxl4g13fiaj5" path="res://gui/theme.tres" id="1_6lon5"]
 [ext_resource type="Script" uid="uid://m20ljng6b5dr" path="res://gui.gd" id="1_80edf"]
-
-[sub_resource type="SystemFont" id="SystemFont_q8o8l"]
-font_names = PackedStringArray("Monospace")
-subpixel_positioning = 0
-
-[sub_resource type="Theme" id="Theme_80edf"]
-Label/fonts/font = SubResource("SystemFont_q8o8l")
-
-[sub_resource type="LabelSettings" id="LabelSettings_tndkm"]
-font_size = 64
-outline_size = 43
-outline_color = Color(0, 0, 0, 1)
-
-[sub_resource type="Animation" id="Animation_80edf"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("InteractContainer:scale")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(0, 0)]
-}
-
-[sub_resource type="Animation" id="Animation_6lon5"]
-resource_name = "close_interact"
-length = 1.2
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("InteractContainer:scale")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.99999994),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(1, 1), Vector2(1e-05, 1e-05)]
-}
-
-[sub_resource type="Animation" id="Animation_q8o8l"]
-resource_name = "open"
-length = 1.2
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("InteractContainer:scale")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(1e-05, 1e-05), Vector2(1, 1)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_cor1f"]
-_data = {
-&"RESET": SubResource("Animation_80edf"),
-&"close_interact": SubResource("Animation_6lon5"),
-&"open_interact": SubResource("Animation_q8o8l")
-}
+[ext_resource type="PackedScene" uid="uid://bmbmsfxoy12n" path="res://gui/interact_label/interact_label.tscn" id="3_q8o8l"]
+[ext_resource type="PackedScene" uid="uid://3blgcamkpb0i" path="res://gui/item_display.tscn" id="4_cor1f"]
 
 [node name="GUI" type="Control" unique_id=119051140]
 layout_mode = 3
@@ -75,48 +12,16 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = SubResource("Theme_80edf")
+theme = ExtResource("1_6lon5")
 script = ExtResource("1_80edf")
 
-[node name="InteractContainer" type="MarginContainer" parent="." unique_id=1860558319]
+[node name="InteractLabel" parent="." unique_id=1798096959 instance=ExtResource("3_q8o8l")]
 unique_name_in_owner = true
 layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -16.5
-offset_top = -134.0
-offset_right = 16.5
-grow_horizontal = 2
-grow_vertical = 0
-scale = Vector2(1e-05, 1e-05)
-pivot_offset_ratio = Vector2(0.5, 0.5)
-
-[node name="MarginContainer" type="MarginContainer" parent="InteractContainer" unique_id=1040450449]
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-theme_override_constants/margin_left = 16
-theme_override_constants/margin_right = 16
-theme_override_constants/margin_bottom = 16
-
-[node name="InteractLabel" type="Label" parent="InteractContainer/MarginContainer" unique_id=1651377926]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 4
-label_settings = SubResource("LabelSettings_tndkm")
-
-[node name="ColorRect" type="ColorRect" parent="InteractContainer" unique_id=768524627]
-z_index = -1
-layout_mode = 2
-color = Color(0, 0, 0, 1)
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=495795253]
-unique_name_in_owner = true
-libraries/ = SubResource("AnimationLibrary_cor1f")
-speed_scale = 2.0
+offset_left = -113.500015
+offset_right = 113.500015
+resize_duration_sec = 0.3
+target_scale = 0.67
 
 [node name="Crosshair" type="ColorRect" parent="." unique_id=272845481]
 custom_minimum_size = Vector2(8, 8)
@@ -128,3 +33,21 @@ anchor_right = 0.5
 anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1985977395]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=614840678]
+own_world_3d = true
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(1280, 720)
+render_target_update_mode = 4
+
+[node name="ItemDisplay" parent="SubViewportContainer/SubViewport" unique_id=2141931125 instance=ExtResource("4_cor1f")]
+unique_name_in_owner = true

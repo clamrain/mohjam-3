@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b0r3465wvaub6"]
 
 [ext_resource type="Script" uid="uid://diregh5cxdqq3" path="res://player/fishing_rod.gd" id="1_va6na"]
+[ext_resource type="Script" uid="uid://ibupw5iuy8qf" path="res://player/bobber.gd" id="2_2876p"]
 [ext_resource type="PackedScene" uid="uid://dldvmh3jf67pa" path="res://player/string_joint.tscn" id="2_jh8uw"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_4l3e8"]
@@ -31,18 +32,19 @@ height = 1.0
 
 [node name="FishingRod" type="Node3D" unique_id=281820376]
 script = ExtResource("1_va6na")
-reeling_speed = null
-reeling_min_threshold = null
+bite_duration_range = Vector2(3, 5)
 
 [node name="BobberOrigin" type="Node3D" parent="." unique_id=1250443985]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.43193653, 0.5956945, 0)
 
 [node name="Bobber" type="RigidBody3D" parent="BobberOrigin" unique_id=766928363]
 unique_name_in_owner = true
-collision_layer = 4
+collision_layer = 12
 collision_mask = 4
 freeze = true
+linear_damp_mode = 1
 linear_damp = 2.0
+script = ExtResource("2_2876p")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="BobberOrigin/Bobber" unique_id=1668484532]
 shape = SubResource("SphereShape3D_4l3e8")
@@ -69,3 +71,7 @@ skeleton = NodePath("../..")
 [node name="StringOrigin" type="Node3D" parent="Rod" unique_id=409172897]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8793404, 0)
+
+[node name="BiteTimer" type="Timer" parent="." unique_id=1618423544]
+
+[node name="ReelTimer" type="Timer" parent="." unique_id=1143276567]

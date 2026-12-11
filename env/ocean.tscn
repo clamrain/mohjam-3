@@ -1,17 +1,26 @@
 [gd_scene format=3 uid="uid://craer3uahu732"]
 
 [ext_resource type="Script" uid="uid://c742gbyh7awc7" path="res://env/ocean.gd" id="1_gt416"]
+[ext_resource type="PackedScene" uid="uid://cinjerx2wk7g5" path="res://env/fishing_spot.tscn" id="2_aiymq"]
 [ext_resource type="PackedScene" uid="uid://synrq43n0bvq" path="res://env/ocean_texture.tscn" id="2_rkd0a"]
 [ext_resource type="Shader" uid="uid://82ym1v67ye82" path="res://rendering/ps1_ocean.gdshader" id="3_rkd0a"]
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_rkd0a"]
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_a3n6b"]
+frequency = 0.0297
+
+[sub_resource type="NoiseTexture3D" id="NoiseTexture3D_46ct8"]
+noise = SubResource("FastNoiseLite_a3n6b")
+seamless = true
+seamless_blend_skirt = 1.0
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_aiymq"]
 viewport_path = NodePath("SubViewport")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_aiymq"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("3_rkd0a")
-shader_parameter/albedo_texture = SubResource("ViewportTexture_rkd0a")
+shader_parameter/albedo_texture = SubResource("ViewportTexture_aiymq")
 shader_parameter/vertex_jitter_amount = 0.70000003325
 shader_parameter/jitter_z_coordinate = true
 shader_parameter/jitter_depth_independent = true
@@ -20,8 +29,9 @@ shader_parameter/alpha_scissor_threshold = 1.0
 shader_parameter/uv_scale_x = 4.00000019
 shader_parameter/uv_scale_y = 4.00000019
 shader_parameter/ocean_wave_velocity = Vector2(0.91, 0)
-shader_parameter/ocean_wave_height = 0.66
+shader_parameter/ocean_wave_height = 0.2
 shader_parameter/ocean_wave_frequency = 0.79
+shader_parameter/noise_texture = SubResource("NoiseTexture3D_46ct8")
 shader_parameter/time = 0.0
 
 [sub_resource type="QuadMesh" id="QuadMesh_pq06o"]
@@ -36,8 +46,11 @@ script = ExtResource("1_gt416")
 offset_target = NodePath("Marker3D")
 radius = 8
 ocean_wave_velocity = Vector2(0.91, 0)
-ocean_wave_height = 0.66
 ocean_wave_frequency = 0.79
+ocean_random_noise = SubResource("NoiseTexture3D_46ct8")
+physics_ocean_buoyancy = 0.245
+fishing_spot_scene = ExtResource("2_aiymq")
+fishing_spot_spawn_chance = 0.473
 
 [node name="SubViewport" type="SubViewport" parent="." unique_id=1613835585]
 disable_3d = true
@@ -52,4 +65,4 @@ mesh = SubResource("QuadMesh_pq06o")
 [node name="Chunks" type="Node3D" parent="." unique_id=534314522]
 
 [node name="Marker3D" type="Marker3D" parent="." unique_id=2092744989]
-transform = Transform3D(0.9526309, 0.30412903, -1.0942313e-10, -0.30412903, 0.9526309, 3.493352e-11, 1.14864146e-10, 0, 1, 0, 0.63344324, 0)
+transform = Transform3D(0.99409896, -0.108477026, -5.17414e-08, 0.108477026, 0.99409896, -5.6460707e-09, 5.2048538e-08, 0, 1, 0, -0.18475433, 0)

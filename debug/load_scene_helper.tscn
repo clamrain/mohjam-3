@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dlm2donfhqbdh"]
+
+[ext_resource type="Script" uid="uid://u81i8pg1quhf" path="res://debug/load_scene_helper.gd" id="1_kbjcv"]
+
+[node name="LoadSceneHelper" type="Node" unique_id=424735907]
+script = ExtResource("1_kbjcv")
+world_scene_fp = "res://env/world.tscn"

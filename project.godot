@@ -14,9 +14,11 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 
 [application]
 
-config/name="mohjam-3"
-run/main_scene="uid://dpsmfl1y0bgsf"
+config/name="Big Scary Eye Game"
+config/version="0.0.1"
+run/main_scene="uid://cscjdiiqw172m"
 config/features=PackedStringArray("4.7", "Forward Plus")
+run/max_fps=60
 config/icon="res://icon.svg"
 
 [autoload]
@@ -25,6 +27,7 @@ ProjectMusicController="*res://addons/maaacks_music_controller/base/scenes/autol
 SceneLoader="*res://addons/maaacks_scene_loader/base/nodes/autoloads/scene_loader/scene_loader.tscn"
 ProjectUISoundController="*res://addons/maaacks_ui_sound_controller/base/scenes/autoloads/project_ui_sound_controller.tscn"
 DebugHelper="*res://debug/debug_helper.gd"
+GuiViewport="*uid://d0veoypgikha5"
 
 [clean_copy_examples]
 
@@ -34,6 +37,14 @@ copy_path="res://examples/"
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/maaacks_menus_template/plugin.cfg", "res://addons/maaacks_music_controller/plugin.cfg", "res://addons/maaacks_scene_loader/plugin.cfg", "res://addons/maaacks_ui_sound_controller/plugin.cfg", "res://addons/plugin_updater/plugin.cfg")
+
+[gui]
+
+fonts/dynamic_fonts/use_oversampling=false
+theme/default_font_antialiasing=0
+theme/default_font_hinting=0
+theme/default_font_subpixel_positioning=0
+theme/custom="uid://caxl4g13fiaj5"
 
 [input]
 
@@ -74,6 +85,7 @@ locale/translations=PackedStringArray("res://addons/maaacks_menus_template/base/
 
 [layer_names]
 
+3d_physics/layer_1="world"
 3d_physics/layer_2="interactable"
 
 [maaacks_menus_template]
@@ -98,7 +110,9 @@ disable_install_audio_busses=true
 
 [physics]
 
+common/physics_ticks_per_second=30
 3d/physics_engine="Jolt Physics"
+common/physics_interpolation=true
 
 [plugin_updater]
 
@@ -109,3 +123,7 @@ plugins={
 "res://addons/maaacks_ui_sound_controller/": "https://github.com/Maaack/Godot-UI-Sound-Controller",
 "res://addons/plugin_updater/": "https://github.com/Maaack/Godot-Plugin-Updater"
 }
+
+[rendering]
+
+environment/defaults/default_clear_color=Color(0.30323282, 0.30323282, 0.30323282, 1)

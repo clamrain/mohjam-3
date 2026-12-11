@@ -21,7 +21,11 @@ func physics_process(_delta):
 					var door = host.current_collider.get_parent()
 					if not door.anim_player.is_playing():
 						door.toggle()
-
+				"ThermalEngine":
+					if host.fuel_count > 0:
+						host.fuel_count -= 1
+						host.current_collider.add_fuel()
+						
 	if Input.is_action_pressed("jump"):
 		host.velocity.y = host.jump_up_velocity
 

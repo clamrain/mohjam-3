@@ -1,0 +1,26 @@
+[gd_resource type="Theme" format=3 uid="uid://caxl4g13fiaj5"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_526xo"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jihbb"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qgmjj"]
+bg_color = Color(0.2, 0.2, 0.2, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q8o8l"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jlndv"]
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="SystemFont" id="SystemFont_526xo"]
+font_names = PackedStringArray("DejaVu Sans Mono")
+
+[resource]
+default_font = SubResource("SystemFont_526xo")
+Button/styles/disabled = SubResource("StyleBoxFlat_526xo")
+Button/styles/focus = SubResource("StyleBoxEmpty_jihbb")
+Button/styles/hover = SubResource("StyleBoxFlat_qgmjj")
+Button/styles/normal = SubResource("StyleBoxFlat_q8o8l")
+Button/styles/pressed = SubResource("StyleBoxFlat_jlndv")

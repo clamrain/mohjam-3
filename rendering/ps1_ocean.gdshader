@@ -39,9 +39,10 @@ uniform sampler3D noise_texture;
 uniform float time;
 
 void vertex() {
+	const float noise_size = 64.0;
 	vec3 p = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	vec2 _v = normalize(ocean_wave_velocity) * p.xz * ocean_wave_frequency;
-	float noise = texture(noise_texture, vec3(p.x/64.0,time/(64.0*1000.0*0.5),p.z/64.0)).r;
+	float noise = texture(noise_texture, vec3(p.x/noise_size,time/(noise_size*1000.0*0.5),p.z/noise_size)).r;
 	VERTEX.y += sin(_v.x + _v.y + (time/1000.0)*length(ocean_wave_velocity)) * ocean_wave_height;
 	VERTEX.y += (noise-0.5)*1.0;
 	

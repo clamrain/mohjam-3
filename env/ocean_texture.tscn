@@ -20,7 +20,7 @@ seamless_blend_skirt = 0.03
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_xnlwn"]
 shader = ExtResource("1_68nyi")
-shader_parameter/water_albedo = Color(2.6471912e-06, 0.5044724, 0.5073856, 1)
+shader_parameter/water_albedo = Color(0.119600005, 0.52, 0.4465933, 1)
 shader_parameter/water_texture = SubResource("NoiseTexture2D_ibx6d")
 shader_parameter/animation_speed = 0.0
 shader_parameter/animation_freq = 0.0

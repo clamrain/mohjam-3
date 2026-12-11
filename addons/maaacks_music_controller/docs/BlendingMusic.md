@@ -6,17 +6,17 @@ This page covers the *ProjectMusicController*, which is an autoload used to blen
 
 1.  Verify the *Music* audio bus.
 
-    1.  Open the Audio bus editor.
-    2.  Confirm that *Music* audio bus is available.  
-        -  If the last bus is *New Bus*, try restarting the editor and checking again.
-        -  If the audio bus doesn't exist, add it and save the project.
+	1.  Open the Audio bus editor.
+	2.  Confirm that *Music* audio bus is available.  
+		-  If the last bus is *New Bus*, try restarting the editor and checking again.
+		-  If the audio bus doesn't exist, add it and save the project.
 
 2.  Verify the *ProjectMusicController* autoload.
 
     1.  Open the **Project Settings**.
     2.  Open the **Globals** tab.
     3.  Confirm that the *ProjectMusicController* is listed as an autoload.  
-        -  If it isn't, verify the *Maaack's Music Controller* plugin is enabled.
+		-  If it isn't, verify the *Maaack's Music Controller* plugin is enabled.
 
 3.  Setup music blending between scenes.
 

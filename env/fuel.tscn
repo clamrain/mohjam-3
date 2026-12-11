@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://7eu872car082"]
+
+[sub_resource type="Gradient" id="Gradient_o70xy"]
+offsets = PackedFloat32Array(0, 0.4100346, 0.7110727, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.25086504, 0.25086504, 0.25086504, 1, 0.515991, 0.515991, 0.515991, 1, 1, 1, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_ed2u7"]
+frequency = 0.0731
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_cypd4"]
+width = 64
+height = 64
+noise = SubResource("FastNoiseLite_ed2u7")
+color_ramp = SubResource("Gradient_o70xy")
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_1yumu"]
+width = 64
+height = 64
+noise = SubResource("FastNoiseLite_ed2u7")
+color_ramp = SubResource("Gradient_o70xy")
+as_normal_map = true
+bump_strength = 32.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pq06o"]
+albedo_color = Color(0, 0.78039217, 0.1882353, 1)
+albedo_texture = SubResource("NoiseTexture2D_cypd4")
+metallic = 1.0
+metallic_specular = 0.0
+metallic_texture = SubResource("NoiseTexture2D_cypd4")
+roughness_texture = SubResource("NoiseTexture2D_cypd4")
+emission_enabled = true
+emission = Color(0, 0.78039217, 0.1882353, 1)
+emission_energy_multiplier = 16.0
+emission_operator = 1
+emission_texture = SubResource("NoiseTexture2D_cypd4")
+normal_enabled = true
+normal_texture = SubResource("NoiseTexture2D_1yumu")
+texture_filter = 2
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4l3e8"]
+material = SubResource("StandardMaterial3D_pq06o")
+top_radius = 0.1
+bottom_radius = 0.1
+height = 0.1
+
+[node name="Fuel" type="Node3D" unique_id=194875039]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=821571949]
+mesh = SubResource("CylinderMesh_4l3e8")

@@ -109,6 +109,7 @@ func _ready() -> void:
 	_hide_options_if_unset()
 	_hide_credits_if_unset()
 	_hide_new_game_if_unset()
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 
 func _on_new_game_button_pressed() -> void:
 	new_game()

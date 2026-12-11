@@ -10,13 +10,10 @@
 [ext_resource type="Resource" uid="uid://kygq1b70vwxx" path="res://env/weather/normal.tres" id="9_2x207"]
 [ext_resource type="PackedScene" uid="uid://craer3uahu732" path="res://env/ocean.tscn" id="10_2x207"]
 [ext_resource type="Script" uid="uid://ddj1tg0ocom15" path="res://events/event_controller.gd" id="10_nxm4b"]
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_2x207"]
-noise_type = 0
-frequency = 0.4371
-
-[sub_resource type="NoiseTexture3D" id="NoiseTexture3D_nxm4b"]
-noise = SubResource("FastNoiseLite_2x207")
+[ext_resource type="PackedScene" uid="uid://bkcsjsk2ciff" path="res://addons/maaacks_music_controller/base/scenes/music_players/background_music_player.tscn" id="11_1p1aj"]
+[ext_resource type="AudioStream" uid="uid://drs4gpv7yclxp" path="res://assets/music/calm1.mp3" id="11_2x207"]
+[ext_resource type="Script" uid="uid://cyh0d64pfygbl" path="res://addons/maaacks_menus_template/base/nodes/utilities/pause_menu_controller.gd" id="13_yavhr"]
+[ext_resource type="PackedScene" uid="uid://btsccpfet7ug2" path="res://examples/scenes/windows/pause_menu.tscn" id="14_bhkj5"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_bdoiv"]
 
@@ -45,23 +42,23 @@ volumetric_fog_length = 100.0
 [node name="World" type="Node3D" unique_id=1885206356]
 script = ExtResource("1_txwho")
 
-[node name="Ocean" parent="." unique_id=1682986744 node_paths=PackedStringArray("offset_target") instance=ExtResource("10_2x207")]
+[node name="Ocean" parent="." unique_id=1682986744 node_paths=PackedStringArray("offset_target", "physics_interactions") instance=ExtResource("10_2x207")]
 offset_target = NodePath("../Boat")
 ocean_wave_velocity = Vector2(0.655, 0)
 ocean_wave_height = 0.66
 ocean_wave_frequency = 0.195
-ocean_random_noise = SubResource("NoiseTexture3D_nxm4b")
+physics_interactions = [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null]
 physics_ocean_buoyancy = 0.5
 
 [node name="Player" parent="." unique_id=444012803 node_paths=PackedStringArray("ocean", "boat") instance=ExtResource("1_v2pcc")]
-transform = Transform3D(-4.3711385e-08, 0, -0.99999994, 0, 0.9999999, 0, 0.99999994, 0, -4.3711385e-08, -1.8193864, 2.7207365, 0)
+transform = Transform3D(-4.3711385e-08, 0, -0.99999994, 0, 0.9999999, 0, 0.99999994, 0, -4.3711385e-08, -1.6893686, 3.4167545, 0)
 ocean = NodePath("../Ocean")
 boat = NodePath("../Boat")
 speed = 1.5
 jump_up_velocity = 4.0
 
 [node name="Boat" parent="." unique_id=1984134784 node_paths=PackedStringArray("player") instance=ExtResource("2_xnlwn")]
-transform = Transform3D(0.99985474, -0.017045528, -2.8080346e-10, 0.017045528, 0.99985474, -4.7871386e-12, 2.8084426e-10, 0, 1, 0, 0.6425346, 0)
+transform = Transform3D(0.99284667, 0.11939641, -2.1179706e-06, -0.11939641, 0.99284667, 2.5470004e-07, 2.1332303e-06, 0, 1, 0, 0.29155925, 0)
 sync_to_physics = false
 player = NodePath("../Player")
 
@@ -73,7 +70,7 @@ transform = Transform3D(1, 0, 0, 0, -0.99999994, 8.742277e-08, 0, -8.742277e-08,
 
 [node name="WeatherStateMachine" type="Node" parent="." unique_id=1097446034 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("3_41srq")
-initial_state = NodePath("calm")
+initial_state = NodePath("madness")
 metadata/_custom_type_script = "uid://spclfaw6vim8"
 
 [node name="calm" type="Node" parent="WeatherStateMachine" unique_id=720630593 node_paths=PackedStringArray("next_state", "__apply_weather_world")]
@@ -101,3 +98,12 @@ metadata/_custom_type_script = "uid://yu7ocf8w215t"
 script = ExtResource("10_nxm4b")
 world = NodePath("..")
 metadata/_custom_type_script = "uid://ddj1tg0ocom15"
+
+[node name="BackgroundMusicPlayer" parent="." unique_id=2047226873 instance=ExtResource("11_1p1aj")]
+stream = ExtResource("11_2x207")
+volume_db = -6.0
+parameters/looping = true
+
+[node name="PauseMenuController" type="Node" parent="." unique_id=1849745623]
+script = ExtResource("13_yavhr")
+pause_menu_packed = ExtResource("14_bhkj5")

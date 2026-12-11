@@ -28,7 +28,6 @@ class_name Player
 @onready var fishing_rod: Node3D = $FishingRod
 
 @onready var gaze_rc: RayCast3D = %RayCast3D
-@onready var gui: Control = %GUI
 
 var _footstep_progress = 0.0
 var dps: float = 0.0
@@ -40,6 +39,8 @@ var _mouse_sensitivity = 0.5
 var _momentum = Vector3.ZERO
 @onready var _momentum_retention = momentum_retention
 
+@export var fuel_count := 0
+
 func _ready():
 	# EventBus.fov_changed.connect(_set_fov)
 	# EventBus.sensitivity_changed.connect(_set_sensitivity)
@@ -47,8 +48,10 @@ func _ready():
 	# _set_sensitivity(EventBus.player_settings.mouse_sensitivity)
 	# damage_timer.timeout.connect(_on_damage_timer_timeout)
 	# EventBus.player_health_changed.emit(health)
+	_set_sensitivity(10)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	pass
+	await boat.ready
+	boat.thermal_engine.capacity_changed.connect(_on_te_capacity_changed)
 
 func _input(event):
 	if event is InputEventMouseMotion:
@@ -178,10 +181,10 @@ func on_raycast_enter(collider: CollisionObject3D):
 	if not collider:
 		return
 	if collider.name == "ConsoleArea":
-		gui.show_text("Operate Ship [E]")
+		GuiViewport.gui.show_text("Operate Ship [E]")
 		interact_gui_shown = true
 	elif collider.name == "FishArea":
-		gui.show_text("Fish [E]")
+		GuiViewport.gui.show_text("Fish [E]")
 		if fishing_rod_tween and fishing_rod_tween.is_running():
 			fishing_rod_tween.kill()
 		if not fishing_rod_tween or not fishing_rod_tween.is_valid():
@@ -190,14 +193,17 @@ func on_raycast_enter(collider: CollisionObject3D):
 		interact_gui_shown = true
 	elif collider.name == "DoorArea":
 		if collider.get_parent().open:
-			gui.show_text("Close [E]")
+			GuiViewport.gui.show_text("Close [E]")
 		else:
-			gui.show_text("Open [E]")
+			GuiViewport.gui.show_text("Open [E]")
+		interact_gui_shown = true
+	elif collider.name == "ThermalEngine":
+		GuiViewport.gui.show_text(collider.gui_text.format({"fuel_count": str(fuel_count)}))
 		interact_gui_shown = true
 
 func on_raycast_exit(collider: CollisionObject3D):
 	if interact_gui_shown:
-		gui.hide_text()
+		GuiViewport.gui.hide_text()
 		interact_gui_shown = false
 	if collider and collider.name == "FishArea" and state_machine.current_state.name != "fishing":
 		if fishing_rod_tween and fishing_rod_tween.is_running():
@@ -205,3 +211,7 @@ func on_raycast_exit(collider: CollisionObject3D):
 		if not fishing_rod_tween or not fishing_rod_tween.is_valid():
 			fishing_rod_tween = create_tween()
 		fishing_rod_tween.tween_property(fishing_rod, "position:z", fishing_rod_origin.z, hand_item_anim_speed)
+
+func _on_te_capacity_changed(value: float):
+	if current_collider and current_collider.name == "ThermalEngine":
+		GuiViewport.gui.show_text(current_collider.gui_text.format({"fuel_count": str(fuel_count)}))

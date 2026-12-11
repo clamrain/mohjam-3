@@ -1,14 +1,53 @@
-[gd_scene load_steps=5 format=3 uid="uid://dpsmfl1y0bgsf"]
+[gd_scene format=3 uid="uid://dpsmfl1y0bgsf"]
 
 [ext_resource type="PackedScene" uid="uid://c6k5nnpbypshi" path="res://addons/maaacks_menus_template/base/nodes/menus/main_menu/main_menu.tscn" id="1_4u2ru"]
 [ext_resource type="Script" uid="uid://bhehcyodmrrwh" path="res://examples/scenes/menus/main_menu/main_menu.gd" id="2_0c83f"]
 [ext_resource type="PackedScene" uid="uid://c335hugemuo1p" path="res://examples/scenes/windows/main_menu_options_window.tscn" id="3_72rer"]
 [ext_resource type="PackedScene" uid="uid://4ufnlecktw3p" path="res://examples/scenes/windows/main_menu_credits_window.tscn" id="4_80h0p"]
+[ext_resource type="AudioStream" uid="uid://c8u6lujweh4f" path="res://assets/music/main_menu.mp3" id="5_0c83f"]
+[ext_resource type="PackedScene" uid="uid://bejowlnpu4ph1" path="res://gui/menu_background_world.tscn" id="6_72rer"]
 
-[node name="MainMenu" instance=ExtResource("1_4u2ru")]
+[sub_resource type="ViewportTexture" id="ViewportTexture_72rer"]
+viewport_path = NodePath("SubViewport")
+
+[node name="MainMenu" unique_id=537662740 instance=ExtResource("1_4u2ru")]
 script = ExtResource("2_0c83f")
 options_packed_scene = ExtResource("3_72rer")
 credits_packed_scene = ExtResource("4_80h0p")
 
-[node name="TitleLabel" parent="MenuContainer/TitleMargin/TitleContainer" index="0"]
-text = "mohjam-3"
+[node name="BackgroundMusicPlayer" parent="." index="0" unique_id=1141822549]
+stream = ExtResource("5_0c83f")
+volume_db = -6.0
+parameters/looping = true
+
+[node name="BackgroundTextureRect" parent="." index="1" unique_id=1940176448]
+texture = SubResource("ViewportTexture_72rer")
+
+[node name="TitleLabel" parent="MenuContainer/TitleMargin/TitleContainer" parent_id_path=PackedInt32Array(556427956) index="0" unique_id=359406872]
+text = "Big Scary Eye Game"
+
+[node name="SubTitleLabel" parent="MenuContainer/SubTitleMargin/SubTitleContainer" parent_id_path=PackedInt32Array(930520368) index="0" unique_id=1037003361]
+text = "(they have to eat without youtube)"
+
+[node name="NewGameButton" parent="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer" parent_id_path=PackedInt32Array(2017477786) index="0" unique_id=2044537792]
+theme_override_font_sizes/font_size = 24
+text = "   New Game   "
+
+[node name="OptionsButton" parent="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer" parent_id_path=PackedInt32Array(2017477786) index="1" unique_id=1486236076]
+theme_override_font_sizes/font_size = 24
+
+[node name="CreditsButton" parent="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer" parent_id_path=PackedInt32Array(2017477786) index="2" unique_id=301223169]
+theme_override_font_sizes/font_size = 24
+
+[node name="ExitButton" parent="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer" parent_id_path=PackedInt32Array(2017477786) index="3" unique_id=1750454379]
+theme_override_font_sizes/font_size = 24
+
+[node name="VersionLabel" parent="VersionMargin/VersionContainer" parent_id_path=PackedInt32Array(1603969262) index="0" unique_id=793266470]
+text = "v0.0.1"
+
+[node name="SubViewport" type="SubViewport" parent="." index="5" unique_id=2128519357]
+size = Vector2i(1280, 720)
+
+[node name="World" parent="SubViewport" index="0" unique_id=1885206356 instance=ExtResource("6_72rer")]
+
+[node name="Startup" type="Node" parent="." index="6" unique_id=1785820105]
