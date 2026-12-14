@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://co5yh8n22stpn" path="res://env/world.gd" id="1_u4cx1"]
 [ext_resource type="PackedScene" uid="uid://craer3uahu732" path="res://env/ocean.tscn" id="2_h2eox"]
-[ext_resource type="Material" uid="uid://by0chxgpqthul" path="res://rendering/ps1-pp-material.tres" id="3_kld73"]
+[ext_resource type="Shader" uid="uid://cc0whwd828x21" path="res://rendering/ps1-pp.gdshader" id="3_cp8yi"]
 [ext_resource type="QuadMesh" uid="uid://caw0o1jvi1whb" path="res://rendering/ps1-pp-mesh.tres" id="4_cp8yi"]
 [ext_resource type="PackedScene" uid="uid://gair34h5au13" path="res://env/boat.tscn" id="4_rw8p4"]
 [ext_resource type="Script" uid="uid://spclfaw6vim8" path="res://state-machine/state_machine.gd" id="5_cp8yi"]
@@ -12,6 +12,9 @@
 [ext_resource type="Resource" uid="uid://kygq1b70vwxx" path="res://env/weather/normal.tres" id="8_vgwc1"]
 [ext_resource type="Resource" uid="uid://bbslls4jqbtd" path="res://env/weather/murky.tres" id="9_c1x07"]
 [ext_resource type="Script" uid="uid://ddj1tg0ocom15" path="res://events/event_controller.gd" id="10_ssply"]
+[ext_resource type="Script" uid="uid://ba4xx8t4v8vac" path="res://env/state_calm.gd" id="11_cp8yi"]
+[ext_resource type="Script" uid="uid://bhlkd1283mcju" path="res://events/weather_event.gd" id="12_s88w2"]
+[ext_resource type="Script" uid="uid://bwt550wyo21r0" path="res://events/event_prop.gd" id="13_i30ep"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_2x207"]
 noise_type = 0
@@ -20,10 +23,29 @@ frequency = 0.4371
 [sub_resource type="NoiseTexture3D" id="NoiseTexture3D_nxm4b"]
 noise = SubResource("FastNoiseLite_2x207")
 
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_701nd"]
+frequency = 0.0539
+
+[sub_resource type="NoiseTexture3D" id="NoiseTexture3D_v6qkf"]
+noise = SubResource("FastNoiseLite_701nd")
+seamless = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_s88w2"]
+render_priority = 0
+shader = ExtResource("3_cp8yi")
+shader_parameter/color_depth = 6
+shader_parameter/dithering = true
+shader_parameter/resolution_scale = 4
+shader_parameter/insanity = 0.0
+shader_parameter/insanity_wobble_scale = 16.0
+shader_parameter/insanity_wobble_speed = 0.02
+shader_parameter/insanity_color_tint = Color(0.39117393, 0, 0, 1)
+shader_parameter/noise_texture = SubResource("NoiseTexture3D_v6qkf")
+
 [sub_resource type="ViewportTexture" id="ViewportTexture_i30ep"]
 viewport_path = NodePath("SubViewport")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_vgwc1"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_cp8yi"]
 viewport_path = NodePath("SubViewport")
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_bdoiv"]
@@ -51,6 +73,46 @@ volumetric_fog_emission = Color(0.348, 0.58, 0.46786666, 1)
 volumetric_fog_emission_energy = 0.1
 volumetric_fog_length = 100.0
 
+[sub_resource type="Resource" id="Resource_c1x07"]
+script = ExtResource("13_i30ep")
+id = NodePath("WorldEnvironment:environment:volumetric_fog_albedo")
+target_value = Color(0.348, 0.58, 0.46786666, 1)
+duration = 0.01
+metadata/_custom_type_script = "uid://bwt550wyo21r0"
+
+[sub_resource type="Resource" id="Resource_ssply"]
+script = ExtResource("13_i30ep")
+id = NodePath("DirectionalLight3D:light_energy")
+target_value = 0.0
+duration = 0.01
+metadata/_custom_type_script = "uid://bwt550wyo21r0"
+
+[sub_resource type="Resource" id="Resource_4hw56"]
+script = ExtResource("13_i30ep")
+id = NodePath("WorldEnvironment:environment:volumetric_fog_density")
+target_value = 0.1
+duration = 0.01
+metadata/_custom_type_script = "uid://bwt550wyo21r0"
+
+[sub_resource type="Resource" id="Resource_cjeql"]
+script = ExtResource("13_i30ep")
+id = NodePath("WorldEnvironment:environment:ambient_light_energy")
+target_value = 0.0
+duration = 0.01
+metadata/_custom_type_script = "uid://bwt550wyo21r0"
+
+[sub_resource type="Resource" id="Resource_gquc3"]
+script = ExtResource("13_i30ep")
+id = NodePath("WorldEnvironment:environment:volumetric_fog_emission")
+target_value = Color(0.348, 0.58, 0.46786666, 1)
+duration = 0.01
+metadata/_custom_type_script = "uid://bwt550wyo21r0"
+
+[sub_resource type="Resource" id="Resource_vvenf"]
+script = ExtResource("12_s88w2")
+tracked_props = Array[ExtResource("13_i30ep")]([SubResource("Resource_c1x07"), SubResource("Resource_ssply"), SubResource("Resource_4hw56"), SubResource("Resource_cjeql"), SubResource("Resource_gquc3")])
+metadata/_custom_type_script = "uid://bhlkd1283mcju"
+
 [node name="World" type="Node3D" unique_id=1885206356]
 script = ExtResource("1_u4cx1")
 
@@ -68,7 +130,7 @@ near = 0.001
 
 [node name="PostProcessingShader" type="MeshInstance3D" parent="Camera3D" unique_id=2112331768]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.002)
-material_override = ExtResource("3_kld73")
+material_override = SubResource("ShaderMaterial_s88w2")
 extra_cull_margin = 16384.0
 mesh = ExtResource("4_cp8yi")
 
@@ -91,16 +153,18 @@ fixed_size = true
 alpha_cut = 1
 texture = SubResource("ViewportTexture_i30ep")
 
-[node name="Boat" parent="." unique_id=1984134784 node_paths=PackedStringArray("player") instance=ExtResource("4_rw8p4")]
-transform = Transform3D(0.99226946, -0.1241019, -2.7529148e-10, 0.1241019, 0.99226946, -3.443036e-11, 2.774362e-10, 0, 1, 0, -0.21323512, 0)
+[node name="Boat" parent="." unique_id=1984134784 instance=ExtResource("4_rw8p4")]
+transform = Transform3D(0.9998057, -0.01971355, -2.7915456e-10, 0.01971355, 0.9998057, -5.5041974e-12, 2.7920882e-10, 0, 1, 0, 0.16178481, 0)
 sync_to_physics = false
-player = NodePath("")
 
-[node name="Quadsphere" parent="Boat/Meshes" parent_id_path=PackedInt32Array(1984134784, 1952570951) index="17" unique_id=1467806029]
+[node name="Quadsphere" parent="Boat/Meshes" parent_id_path=PackedInt32Array(1984134784, 1952570951) index="16" unique_id=1467806029]
 visible = false
 
-[node name="GuiViewportSprite" parent="Boat/Camera3D" parent_id_path=PackedInt32Array(1984134784, 1489780718) index="1" unique_id=1426931406]
-texture = SubResource("ViewportTexture_vgwc1")
+[node name="ThermalEngine" parent="Boat" index="28" unique_id=324715147]
+capacity = 0.0
+
+[node name="GuiViewportSprite" parent="Boat/Camera3D" parent_id_path=PackedInt32Array(1984134784, 1489780718) index="1" unique_id=1552533546]
+texture = SubResource("ViewportTexture_cp8yi")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=831450697]
 environment = SubResource("Environment_1p1aj")
@@ -126,7 +190,8 @@ __apply_weather_world = NodePath("../..")
 metadata/_custom_type_script = "uid://yu7ocf8w215t"
 
 [node name="madness" type="Node" parent="WeatherStateMachine" unique_id=823954604 node_paths=PackedStringArray("next_state", "__apply_weather_world")]
-script = ExtResource("6_s88w2")
+script = ExtResource("11_cp8yi")
+init_weather = SubResource("Resource_vvenf")
 duration_sec = 60
 next_state = NodePath("../calm")
 events = Array[ExtResource("7_i30ep")]([ExtResource("9_c1x07")])

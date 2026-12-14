@@ -20,8 +20,7 @@ func _ready() -> void:
 		for event in events:
 			if event is WeatherEvent:
 				event.has_finished.connect(func():
-					for prop in event.tracked_props:
-						host.event_controller.deregister_prop(prop)
+					host.event_controller.deregister_event(event)
 				)
 
 var sun_tween: Tween = null
@@ -31,8 +30,7 @@ func enter():
 	for event in events:
 		event.start(self)
 		if event is WeatherEvent:
-			for prop in event.tracked_props:
-				host.event_controller.register_prop(prop)
+			host.event_controller.register_event(event)
 	get_tree().create_timer(duration_sec).timeout.connect(_on_timeout)
 
 	host.sunlight.rotation.x = deg_to_rad(sun_angle_start)

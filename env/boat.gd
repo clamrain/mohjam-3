@@ -58,11 +58,16 @@ func _physics_process(delta: float) -> void:
 
 @export var input_velocity := 0.0:
 	set(value):
-		var last_velocity = input_velocity
+		var hide_gui := false
+		if not is_node_ready():
+			hide_gui = true
+			await ready
+		var last_input_velocity = input_velocity
 		input_velocity = clampf(value, input_velocity_range.x, input_velocity_range.y)
-		GuiViewport.gui.show_text(gui_text_speed_change % input_velocity)
+		if not hide_gui:
+			GuiViewport.gui.show_text(gui_text_speed_change % input_velocity)
 		speed_change_text_timer.start()
-		thermal_engine.usage += abs(input_velocity) - abs(last_velocity)
+		thermal_engine.usage += abs(input_velocity) - abs(last_input_velocity)
 		running_asp.pitch_scale = 1.0 + abs(input_velocity * audio_pitch_mod)
 	
 func enter_control():

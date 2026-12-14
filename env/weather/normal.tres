@@ -7,35 +7,35 @@
 script = ExtResource("2_bdoiv")
 id = NodePath("DirectionalLight3D:light_energy")
 target_value = 1.0
-duration = 5.0
+duration = 60.0
 metadata/_custom_type_script = "uid://bwt550wyo21r0"
 
 [sub_resource type="Resource" id="Resource_6yloi"]
 script = ExtResource("2_bdoiv")
 id = NodePath("WorldEnvironment:environment:volumetric_fog_albedo")
 target_value = Color(0.40685397, 0.6777295, 0.62774736, 1)
-duration = 10.0
+duration = 60.0
 metadata/_custom_type_script = "uid://bwt550wyo21r0"
 
 [sub_resource type="Resource" id="Resource_bhkj5"]
 script = ExtResource("2_bdoiv")
 id = NodePath("WorldEnvironment:environment:volumetric_fog_density")
 target_value = 0.05
-duration = 20.0
+duration = 60.0
 metadata/_custom_type_script = "uid://bwt550wyo21r0"
 
 [sub_resource type="Resource" id="Resource_tj0gn"]
 script = ExtResource("2_bdoiv")
 id = NodePath("WorldEnvironment:environment:volumetric_fog_emission")
 target_value = Color(0.40784314, 0.6784314, 0.627451, 1)
-duration = 5.0
+duration = 60.0
 metadata/_custom_type_script = "uid://bwt550wyo21r0"
 
 [sub_resource type="Resource" id="Resource_bdoiv"]
 script = ExtResource("2_bdoiv")
 id = NodePath("WorldEnvironment:environment:ambient_light_energy")
-target_value = 0.0
-duration = 5.0
+target_value = 0.1
+duration = 60.0
 metadata/_custom_type_script = "uid://bwt550wyo21r0"
 
 [resource]

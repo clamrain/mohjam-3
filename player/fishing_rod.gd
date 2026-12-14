@@ -45,6 +45,9 @@ func reel(delta: float):
 		reset()
 
 	string_joint.max_length -= delta * reeling_speed
+	var impulse = bobber_origin.global_position - bobber.global_position
+	#impulse.y = 0.0
+	bobber.apply_central_impulse(impulse.normalized() * delta * 4.0)
 	#if string_joint.max_length <= reeling_min_threshold and string_joint.get_length() <= reeling_min_threshold:
 	if string_joint.max_length <= reeling_min_threshold:
 		reset()

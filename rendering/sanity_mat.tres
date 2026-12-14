@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dvj3wht6vtssv"]
+
+[ext_resource type="Shader" uid="uid://cdgpn06515p5w" path="res://rendering/sanity.gdshader" id="1_nj5ym"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_wodsf"]
+frequency = 0.0639
+
+[sub_resource type="NoiseTexture3D" id="NoiseTexture3D_kb6p2"]
+noise = SubResource("FastNoiseLite_wodsf")
+seamless = true
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_nj5ym")
+shader_parameter/sanity = 0.8690000412775
+shader_parameter/noise_texture = SubResource("NoiseTexture3D_kb6p2")

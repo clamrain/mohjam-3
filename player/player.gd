@@ -26,6 +26,8 @@ class_name Player
 @onready var damage_timer: Timer = $DamageTimer
 @onready var state_machine: StateMachine = $StateMachine
 @onready var fishing_rod: Node3D = $FishingRod
+@onready var ppshader: MeshInstance3D = %PostProcessingShader
+@onready var win_lose_manager: Node = %WinLoseManager
 
 @onready var gaze_rc: RayCast3D = %RayCast3D
 
@@ -40,6 +42,21 @@ var _momentum = Vector3.ZERO
 @onready var _momentum_retention = momentum_retention
 
 @export var fuel_count := 0
+@export_range(0.0, 1.0) var sanity := 1.0:
+	set(value):
+		sanity = value
+		if not ppshader:
+			await ready
+			await %PostProcessingShader.ready
+		ppshader.material_override.set_shader_parameter("insanity", clamp(_sanity_lerp(sanity), 0.0, 1.0))
+		if is_zero_approx(sanity):
+			win_lose_manager.game_lost()
+
+func _sanity_lerp(x: float):
+	const a := 1.0
+	const b := 8.0
+	const c := 0.75
+	return a*(c-x)/(b*x+c)
 
 func _ready():
 	# EventBus.fov_changed.connect(_set_fov)
@@ -56,6 +73,9 @@ func _ready():
 func _input(event):
 	if event is InputEventMouseMotion:
 		_mouse_position = event.relative
+
+	if event.is_action_released("blink"):
+		GuiViewport.gui.blink()
 
 func _process(delta):
 	_update_rotation()

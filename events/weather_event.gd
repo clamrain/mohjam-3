@@ -26,9 +26,12 @@ func end(tween_ref: Node):
 	
 	for ep: EventProp in tracked_props:
 		var tween := tween_ref.create_tween()
-		tween.tween_property(ep, "weight", 0.0, ep.duration * ep.weight)
+		tween.tween_property(ep, "weight", 0.0, ep.duration)
 		tween.finished.connect(_on_end_tween_finished.bind(tween))
 		end_tweens.push_back(tween)
+
+func get_props() -> Array[EventProp]:
+	return tracked_props
 
 func _on_start_tween_finished(tween: Tween):
 	start_tweens.erase(tween)

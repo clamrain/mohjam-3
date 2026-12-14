@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dp1y54bqmlm35"
 path.s3tc="res://.godot/imported/Barco_Console barco.png-b30f0274ea8d1151af8da889c5baf0b6.s3tc.ctex"
+path.etc2="res://.godot/imported/Barco_Console barco.png-b30f0274ea8d1151af8da889c5baf0b6.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/boat/Barco_Console barco.png"
-dest_files=["res://.godot/imported/Barco_Console barco.png-b30f0274ea8d1151af8da889c5baf0b6.s3tc.ctex"]
+dest_files=["res://.godot/imported/Barco_Console barco.png-b30f0274ea8d1151af8da889c5baf0b6.s3tc.ctex", "res://.godot/imported/Barco_Console barco.png-b30f0274ea8d1151af8da889c5baf0b6.etc2.ctex"]
 
 [params]
 

@@ -4,8 +4,11 @@ class_name Event
 
 signal finished
 
-func start(tween_ref: Node):
-	pass
+@abstract
+func start(tween_ref: Node)
 
-func end(tween_ref: Node):
-	pass
+@abstract
+func end(tween_ref: Node)
+
+@abstract
+func get_props() -> Array[EventProp]

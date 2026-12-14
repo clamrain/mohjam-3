@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dlns1pw7uytnk"
 path.s3tc="res://.godot/imported/Barco_wall ship.jpg-cf6b1dc455afe82f0fb137f97c4b5f48.s3tc.ctex"
+path.etc2="res://.godot/imported/Barco_wall ship.jpg-cf6b1dc455afe82f0fb137f97c4b5f48.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/boat/Barco_wall ship.jpg"
-dest_files=["res://.godot/imported/Barco_wall ship.jpg-cf6b1dc455afe82f0fb137f97c4b5f48.s3tc.ctex"]
+dest_files=["res://.godot/imported/Barco_wall ship.jpg-cf6b1dc455afe82f0fb137f97c4b5f48.s3tc.ctex", "res://.godot/imported/Barco_wall ship.jpg-cf6b1dc455afe82f0fb137f97c4b5f48.etc2.ctex"]
 
 [params]
 

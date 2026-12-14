@@ -2,9 +2,21 @@
 
 [ext_resource type="Shader" uid="uid://cc0whwd828x21" path="res://rendering/ps1-pp.gdshader" id="1_v6qkf"]
 
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_701nd"]
+frequency = 0.0539
+
+[sub_resource type="NoiseTexture3D" id="NoiseTexture3D_v6qkf"]
+noise = SubResource("FastNoiseLite_701nd")
+seamless = true
+
 [resource]
 render_priority = 0
 shader = ExtResource("1_v6qkf")
 shader_parameter/color_depth = 6
 shader_parameter/dithering = true
 shader_parameter/resolution_scale = 4
+shader_parameter/insanity = 0.0
+shader_parameter/insanity_wobble_scale = 16.0
+shader_parameter/insanity_wobble_speed = 0.02
+shader_parameter/insanity_color_tint = Color(0.39117393, 0, 0, 1)
+shader_parameter/noise_texture = SubResource("NoiseTexture3D_v6qkf")

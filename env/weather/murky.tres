@@ -7,35 +7,35 @@
 script = ExtResource("2_tpqmp")
 id = NodePath("WorldEnvironment:environment:volumetric_fog_albedo")
 target_value = Color(0.348, 0.58, 0.46786666, 1)
-duration = 20.0
+duration = 60.0
 metadata/_custom_type_script = "uid://bwt550wyo21r0"
 
 [sub_resource type="Resource" id="Resource_1p1aj"]
 script = ExtResource("2_tpqmp")
 id = NodePath("DirectionalLight3D:light_energy")
 target_value = 0.0
-duration = 5.0
+duration = 60.0
 metadata/_custom_type_script = "uid://bwt550wyo21r0"
 
 [sub_resource type="Resource" id="Resource_ujcxi"]
 script = ExtResource("2_tpqmp")
 id = NodePath("WorldEnvironment:environment:volumetric_fog_density")
 target_value = 0.1
-duration = 20.0
+duration = 60.0
 metadata/_custom_type_script = "uid://bwt550wyo21r0"
 
 [sub_resource type="Resource" id="Resource_8fb6i"]
 script = ExtResource("2_tpqmp")
 id = NodePath("WorldEnvironment:environment:ambient_light_energy")
 target_value = 0.0
-duration = 5.0
+duration = 60.0
 metadata/_custom_type_script = "uid://bwt550wyo21r0"
 
 [sub_resource type="Resource" id="Resource_tpqmp"]
 script = ExtResource("2_tpqmp")
 id = NodePath("WorldEnvironment:environment:volumetric_fog_emission")
 target_value = Color(0.348, 0.58, 0.46786666, 1)
-duration = 20.0
+duration = 60.0
 metadata/_custom_type_script = "uid://bwt550wyo21r0"
 
 [resource]

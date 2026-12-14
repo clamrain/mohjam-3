@@ -4,6 +4,12 @@
 [ext_resource type="Script" uid="uid://m20ljng6b5dr" path="res://gui.gd" id="1_80edf"]
 [ext_resource type="PackedScene" uid="uid://bmbmsfxoy12n" path="res://gui/interact_label/interact_label.tscn" id="3_q8o8l"]
 [ext_resource type="PackedScene" uid="uid://3blgcamkpb0i" path="res://gui/item_display.tscn" id="4_cor1f"]
+[ext_resource type="Shader" uid="uid://87o1xfrear43" path="res://gui/eye_overlay.gdshader" id="4_u77ya"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cor1f"]
+shader = ExtResource("4_u77ya")
+shader_parameter/eye_state = 0.0
+shader_parameter/color = Color(0, 0, 0, 1)
 
 [node name="GUI" type="Control" unique_id=119051140]
 layout_mode = 3
@@ -14,6 +20,15 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_6lon5")
 script = ExtResource("1_80edf")
+
+[node name="EyeOverlay" type="ColorRect" parent="." unique_id=992147739]
+material = SubResource("ShaderMaterial_cor1f")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="InteractLabel" parent="." unique_id=1798096959 instance=ExtResource("3_q8o8l")]
 unique_name_in_owner = true

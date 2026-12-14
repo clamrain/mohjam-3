@@ -6,4 +6,6 @@ class_name EventProp
 @export var duration: float
 @export var priority := 0
 
-var weight := 0.0
+@export var weight := 0.0:
+	set(value):
+		weight = clampf(value, 0.0, 1.0)

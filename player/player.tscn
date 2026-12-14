@@ -10,7 +10,10 @@
 [ext_resource type="PackedScene" uid="uid://b0r3465wvaub6" path="res://player/fishing_rod.tscn" id="10_8t03j"]
 [ext_resource type="Script" uid="uid://dbf0db4g5bmpv" path="res://player/states/steering.gd" id="10_ebec5"]
 [ext_resource type="PackedScene" uid="uid://7eu872car082" path="res://env/fuel.tscn" id="11_yllr7"]
+[ext_resource type="Script" uid="uid://bmlwpkrav3q56" path="res://addons/maaacks_game_template/extras/scripts/win_lose_manager.gd" id="14_32hag"]
+[ext_resource type="PackedScene" uid="uid://bve6co8x25of" path="res://addons/maaacks_game_template/examples/scenes/windows/game_won_window.tscn" id="15_tqiix"]
 [ext_resource type="Script" uid="uid://ywyc71oxhvnb" path="res://player/states/idle.gd" id="16_c35mf"]
+[ext_resource type="PackedScene" uid="uid://whpmo2tt4mwr" path="res://addons/maaacks_game_template/examples/scenes/windows/level_lost_window.tscn" id="16_e7oew"]
 [ext_resource type="Script" uid="uid://ray80ctwk83e" path="res://player/states/walking.gd" id="17_65viv"]
 [ext_resource type="Script" uid="uid://dmdflcji5806o" path="res://player/states/airborne.gd" id="18_x7c3f"]
 
@@ -33,12 +36,18 @@ material = SubResource("StandardMaterial3D_pq06o")
 
 [node name="Player" type="CharacterBody3D" unique_id=347943817]
 script = ExtResource("1_oul6g")
+fov_switch_duration = null
+speed = null
 jump_up_velocity = 6.0
+jump_speed = null
 footstep_frequency = 150.0
 momentum_scale = 0.298
 momentum_retention = 0.297
 push_force = 0.03
+max_health = null
+hand_item_anim_speed = null
 fuel_count = 6
+sanity = null
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1383565815]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3501465, 0)
@@ -49,6 +58,7 @@ current = true
 near = 0.001
 
 [node name="PostProcessingShader" type="MeshInstance3D" parent="Camera3D" unique_id=2112331768]
+unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.002)
 material_override = ExtResource("2_2ieo8")
 extra_cull_margin = 16384.0
@@ -67,7 +77,8 @@ collide_with_areas = true
 debug_shape_thickness = 5
 
 [node name="GuiViewportSprite" parent="Camera3D" unique_id=1552533546 instance=ExtResource("5_ebec5")]
-transform = Transform3D(0.006, 0, 0, 0, 0.006, 0, 0, 0, 0.006, 0, 0, -0.003)
+transform = Transform3D(0.006, 0, 0, 0, 0.006, 0, 0, 0, 0.006, 0, 0, -0.03)
+pixel_size = 0.36
 
 [node name="FootstepASP" type="AudioStreamPlayer" parent="." unique_id=1565364116]
 stream = SubResource("AudioStreamRandomizer_yllr7")
@@ -109,3 +120,10 @@ mesh = SubResource("SphereMesh_4l3e8")
 transform = Transform3D(-4.371139e-08, 0, -1, 0.5397859, 0.84180236, -2.3594794e-08, 0.84180236, -0.5397859, -3.6796347e-08, 0.24627852, -0.4966042, 1.0483339)
 reeling_speed = 1.5
 reeling_min_threshold = 0.1
+
+[node name="WinLoseManager" type="Node" parent="." unique_id=1670205543]
+unique_name_in_owner = true
+script = ExtResource("14_32hag")
+main_menu_scene_path = "uid://dpsmfl1y0bgsf"
+game_won_scene = ExtResource("15_tqiix")
+game_lost_scene = ExtResource("16_e7oew")

@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bij5xpody4yvl"
 path.s3tc="res://.godot/imported/Barco_istockphoto-1371964398-612x612.png-49dee940079bee3f5281d0dbea7b867b.s3tc.ctex"
+path.etc2="res://.godot/imported/Barco_istockphoto-1371964398-612x612.png-49dee940079bee3f5281d0dbea7b867b.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/boat/Barco_istockphoto-1371964398-612x612.png"
-dest_files=["res://.godot/imported/Barco_istockphoto-1371964398-612x612.png-49dee940079bee3f5281d0dbea7b867b.s3tc.ctex"]
+dest_files=["res://.godot/imported/Barco_istockphoto-1371964398-612x612.png-49dee940079bee3f5281d0dbea7b867b.s3tc.ctex", "res://.godot/imported/Barco_istockphoto-1371964398-612x612.png-49dee940079bee3f5281d0dbea7b867b.etc2.ctex"]
 
 [params]
 
